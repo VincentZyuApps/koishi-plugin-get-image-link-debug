@@ -7,7 +7,7 @@ export const usage = `
   <a href="https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug" target="_blank"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub"></a>
   <a href="https://gitee.com/vincent-zyu/koishi-plugin-get-image-link-debug" target="_blank"><img src="https://img.shields.io/badge/Gitee-C71D23?style=for-the-badge&amp;logo=gitee&amp;logoColor=white" alt="Gitee"></a>
   <br>
-  <a href="https://forum.koishi.xyz/t/topic/xxxxx" target="_blank"><img src="https://img.shields.io/badge/Koishi%20Forum-xxxxx-5546A3?style=for-the-badge&amp;logo=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Ff%2Ff3%2FKoishi.js_Logo.png&amp;logoColor=white" alt="Koishi Forum"></a>
+  <a href="https://forum.koishi.xyz/t/topic/13309" target="_blank"><img src="https://img.shields.io/badge/Koishi%20Forum-13309-5546A3?style=for-the-badge&amp;logo=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Ff%2Ff3%2FKoishi.js_Logo.png&amp;logoColor=white" alt="Koishi Forum"></a>
   <br>
   <a href="https://qm.qq.com/q/ZN7fxZ3qCq" target="_blank"><img src="https://img.shields.io/badge/QQ群-1085190201-12B7F5?style=flat-square&amp;logo=qq&amp;logoColor=white" alt="QQ群"></a>
 </p>

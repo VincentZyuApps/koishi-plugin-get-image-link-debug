@@ -6,7 +6,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug)
 [![Gitee](https://img.shields.io/badge/Gitee-C71D23?style=for-the-badge&logo=gitee&logoColor=white)](https://gitee.com/vincent-zyu/koishi-plugin-get-image-link-debug)
 
-[![Koishi Forum](https://img.shields.io/badge/Koishi%20Forum-xxxxx-5546A3?style=for-the-badge&logo=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Ff%2Ff3%2FKoishi.js_Logo.png&logoColor=white)](https://forum.koishi.xyz/t/topic/xxxxx)
+[![Koishi Forum](https://img.shields.io/badge/Koishi%20Forum-13309-5546A3?style=for-the-badge&logo=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Ff%2Ff3%2FKoishi.js_Logo.png&logoColor=white)](https://forum.koishi.xyz/t/topic/13309)
 
 [![QQ群](https://img.shields.io/badge/QQ群-1085190201-12B7F5?style=flat-square&logo=qq&logoColor=white)](https://qm.qq.com/q/ZN7fxZ3qCq)
 
@@ -96,7 +96,7 @@ curl --version
 
 | 发行版 | 安装命令 |
 | --- | --- |
-| Debian / Ubuntu 系 | `sudo apt update && sudo apt install -y wget curl` |
+| Debian / Ubuntu 系 | `sudo apt install -y wget curl` |
 | Fedora / RHEL 系 | `sudo dnf install -y wget curl` |
 | Arch Linux 系 | `sudo pacman -S wget curl` |
 | Arch Linux 系（paru） | `paru -S wget curl` |
@@ -110,7 +110,7 @@ macOS 自带 curl，通常只需执行 `brew install wget`。`brew install curl`
 
 ### 📱 Android / Termux
 
-Termux 使用 `pkg update && pkg install wget curl`，不要使用 Alpine Linux 的 `apk`。
+Termux 使用 `pkg update && pkg install wget curl`。
 
 #### ✅ 验证安装
 
