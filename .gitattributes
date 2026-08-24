@@ -1,5 +1,6 @@
 * text eol=lf
-*.md linguist-detectable=true -linguist-documentation
+*.md linguist-language=Markdown linguist-detectable=true -linguist-documentation
+*.markdown linguist-language=Markdown linguist-detectable=true -linguist-documentation
 
 *.png -text
 *.jpg -text

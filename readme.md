@@ -76,12 +76,14 @@ Windows 10/11 通常自带 `curl.exe`；wget 与可选的新版 curl 均可通�
 Windows PowerShell 5.1 默认将 `wget` 和 `curl` 设为 `Invoke-WebRequest` 的别名；PowerShell 7 通常会直接解析真实程序。原生下载写法为 `Invoke-WebRequest -Uri "URL" -OutFile "image.png"`。
 
 ```powershell
-scoop install wget
+scoop update; if ($?) { scoop install wget }
 scoop install curl # 可选，系统自带 curl.exe 时通常无需安装
 Get-Command wget,curl -All
 wget.exe --version
 curl.exe --version
 ```
+
+> 以上指令请在 PowerShell 中执行。
 
 在 CMD 中使用 `where` 查看可执行文件路径；PowerShell 应使用上面的 `Get-Command`，或显式调用 `where.exe`。
 
@@ -92,21 +94,23 @@ wget --version
 curl --version
 ```
 
+> 以上指令请在 CMD 中执行。
+
 ### 🐧 Linux / WSL
 
 | 发行版 | 安装命令 |
 | --- | --- |
-| Debian / Ubuntu 系 | `sudo apt install -y wget curl` |
-| Fedora / RHEL 系 | `sudo dnf install -y wget curl` |
-| Arch Linux 系 | `sudo pacman -S wget curl` |
-| Arch Linux 系（paru） | `paru -S wget curl` |
-| Alpine Linux | `apk add wget curl` |
+| Debian / Ubuntu 系 | `sudo apt update && sudo apt install -y wget curl` |
+| Fedora / RHEL 系 | `sudo dnf makecache && sudo dnf install -y wget curl` |
+| Arch Linux 系 | `sudo pacman -Syu --needed wget curl` |
+| Arch Linux 系（paru） | `paru -Syu --needed wget curl` |
+| Alpine Linux | `sudo apk update && sudo apk add wget curl` |
 
-WSL 直接使用所安装发行版对应的命令；`paru` 适合已经安装 AUR helper 的环境，官方仓库包优先使用 `pacman`。
+WSL 直接使用所安装发行版对应的命令；`&&` 会在前置刷新成功后继续安装。`paru` 适合已经安装 AUR helper 的环境，官方仓库包优先使用 `pacman`；Arch 系的 `-Syu` 会同步索引并完整升级系统，避免使用可能导致部分升级的 `-Sy`。
 
 ### 🍎 macOS
 
-macOS 自带 curl，通常只需执行 `brew install wget`。`brew install curl` 可安装较新版本，但该包通常为 keg-only，不会自动替换系统 curl。
+macOS 自带 curl，通常只需执行 `brew update && brew install wget`。`brew install curl` 可安装较新版本，但该包通常为 keg-only，不会自动替换系统 curl。
 
 ### 📱 Android / Termux
 
