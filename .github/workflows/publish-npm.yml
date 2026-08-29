@@ -1,0 +1,44 @@
+name: Publish npm package
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  publish:
+    if: >-
+      contains(github.event.head_commit.message, '[publish-npm]') ||
+      contains(github.event.head_commit.message, '[publish npm]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Update npm
+        run: npm install --global npm@latest
+
+      - name: Install build dependencies
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund koishi@^4.18.7 typescript@5.6.2 esbuild@0.23.1
+
+      - name: Build declarations
+        run: npx --no-install tsc --project tsconfig.json
+
+      - name: Build JavaScript
+        run: npx --no-install esbuild src/index.ts --bundle --format=esm --platform=node --external:koishi --outfile=lib/index.js
+
+      - name: Inspect package
+        run: npm pack --dry-run
+
+      - name: Publish package
+        run: npm publish --access public --provenance --registry https://registry.npmjs.org
