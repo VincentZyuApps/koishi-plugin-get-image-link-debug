@@ -1,7 +1,7 @@
 # 🖼️ koishi-plugin-get-image-link-debug
 
 [![npm](https://img.shields.io/npm/v/koishi-plugin-get-image-link-debug?style=flat-square)](https://www.npmjs.com/package/koishi-plugin-get-image-link-debug)
-[![npm-download](https://img.shields.io/npm/dm/koishi-plugin-get-image-link-debug?style=flat-square)](https://www.npmjs.com/package/koishi-plugin-get-image-link-debug)
+[![npm-download](https://img.shields.io/npm/dm/koishi-plugin-get-image-link-debug?style=flat-square)](https://npm-stat.com/charts.html?package=koishi-plugin-get-image-link-debug)
 
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug)
 [![Gitee](https://img.shields.io/badge/Gitee-C71D23?style=for-the-badge&logo=gitee&logoColor=white)](https://gitee.com/vincent-zyu/koishi-plugin-get-image-link-debug)

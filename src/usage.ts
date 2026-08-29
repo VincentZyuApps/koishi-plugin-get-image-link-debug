@@ -2,7 +2,7 @@ export const usage = `
 <h2>🖼️ 获取图片链接调试工具</h2>
 <p>
   <a href="https://www.npmjs.com/package/koishi-plugin-get-image-link-debug" target="_blank"><img src="https://img.shields.io/npm/v/koishi-plugin-get-image-link-debug?style=flat-square&amp;logo=npm" alt="npm version"></a>
-  <a href="https://www.npmjs.com/package/koishi-plugin-get-image-link-debug" target="_blank"><img src="https://img.shields.io/npm/dm/koishi-plugin-get-image-link-debug?style=flat-square&amp;logo=npm" alt="npm downloads"></a>
+  <a href="https://npm-stat.com/charts.html?package=koishi-plugin-get-image-link-debug" target="_blank"><img src="https://img.shields.io/npm/dm/koishi-plugin-get-image-link-debug?style=flat-square&amp;logo=npm" alt="npm downloads"></a>
   <br>
   <a href="https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug" target="_blank"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub"></a>
   <a href="https://gitee.com/vincent-zyu/koishi-plugin-get-image-link-debug" target="_blank"><img src="https://img.shields.io/badge/Gitee-C71D23?style=for-the-badge&amp;logo=gitee&amp;logoColor=white" alt="Gitee"></a>
