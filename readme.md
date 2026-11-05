@@ -41,11 +41,11 @@ curl -o "image.png" "https://example.com/image.png"
 
 在聊天会话中回复图片并执行命令，机器人会返回可直接使用的下载命令：
 
-![在聊天会话中获取下载命令](doc/image/preview/preview.在聊天会话输入指令获取命令.png)
+![在聊天会话中获取下载命令](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.%E5%9C%A8%E8%81%8A%E5%A4%A9%E4%BC%9A%E8%AF%9D%E8%BE%93%E5%85%A5%E6%8C%87%E4%BB%A4%E8%8E%B7%E5%8F%96%E5%91%BD%E4%BB%A4.png)
 
 将命令粘贴到终端，即可把图片下载到当前文件夹：
 
-![在终端中下载图片](doc/image/preview/preview.然后粘贴到终端就可以下载图片到当前文件夹了捏.png)
+![在终端中下载图片](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.%E7%84%B6%E5%90%8E%E7%B2%98%E8%B4%B4%E5%88%B0%E7%BB%88%E7%AB%AF%E5%B0%B1%E5%8F%AF%E4%BB%A5%E4%B8%8B%E8%BD%BD%E5%9B%BE%E7%89%87%E5%88%B0%E5%BD%93%E5%89%8D%E6%96%87%E4%BB%B6%E5%A4%B9%E4%BA%86%E6%8D%8F.png)
 
 ## ⚙️ 配置项
 
