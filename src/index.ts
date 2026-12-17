@@ -24,7 +24,15 @@ export function apply(ctx: Context, config: Config) {
       return mfaceUrls
     }
     const videoUrls = h.select(content, 'video').map(item => item.attrs.src)
-    return videoUrls?.length > 0 ? videoUrls : null
+    if (videoUrls?.length > 0) {
+      return videoUrls
+    }
+    const audioUrls = h.select(content, 'audio').map(item => item.attrs.src)
+    if (audioUrls?.length > 0) {
+      return audioUrls
+    }
+    const recordUrls = h.select(content, 'record').map(item => item.attrs.src)
+    return recordUrls?.length > 0 ? recordUrls : null
   }
 
   if (config.enableRegisterCommand) {
@@ -42,7 +50,7 @@ export function apply(ctx: Context, config: Config) {
           urlSelect = extractUrl(quoteMessage)
           logger.info('触发回复的目标消息内容： ', quoteMessage)
           if (!urlSelect) {
-            await send(session, '📛 请回复带有图片或视频的消息。')
+            await send(session, '📛 请回复带有图片、视频或语音的消息。')
             return
           } else {
             if (wgetFile) {
@@ -62,7 +70,7 @@ export function apply(ctx: Context, config: Config) {
           urlSelect = extractUrl(图片)
           logger.info('用户直接输入的图片内容为： ', urlSelect)
           if (!urlSelect) {
-            await send(session, '📛 请回复带有图片或视频的消息。')
+            await send(session, '📛 请回复带有图片、视频或语音的消息。')
             return
           } else {
             if (wgetFile) {
@@ -79,7 +87,7 @@ export function apply(ctx: Context, config: Config) {
             return
           }
         } else {
-          await send(session, '🖼️ 请发送图片或视频：')
+          await send(session, '🖼️ 请发送图片、视频或语音：')
           const image = await session.prompt(30000)
           urlSelect = extractUrl(image)
           logger.info('用户输入： ', image)
