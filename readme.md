@@ -23,7 +23,7 @@
 | 平台 | 图片 image | 视频 video | 语音 / 音频 audio |
 | --- | --- | --- | --- |
 | OneBot | ✅ | ✅ `<video>` | ✅ `<audio>` |
-| QQ 官方 (qq-crack) | ✅ | ✅ `<video>` | ✅ `<audio>` |
+| QQ（群聊 / 单聊，不含频道） | ✅ | ✅ `<video>` | ✅ `<audio>` |
 | Milky | ✅ | ✅ `<video>` | ✅ `<audio>` |
 | KOOK | ✅ | ❌ 适配器不解码 | ❌ 适配器不解码 |
 | Discord | ✅ | ✅ `<video>` | ✅ `<record>` |
