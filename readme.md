@@ -41,7 +41,7 @@ curl -o "image.png" "https://example.com/image.png"
 ```
 
 > [!TIP]
-> 从 0.3.x 开始支持了视频和音频的链接获取，使用方法同理：
+> 从 0.2.x 开始支持了视频和音频的链接获取，使用方法同理：
 >
 > ```shell
 > wget -O "video.mp4" "https://example.com/video.mp4"
