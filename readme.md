@@ -66,7 +66,7 @@ curl -o "image.png" "https://example.com/image.png"
 
 将命令粘贴到终端，即可把图片下载到当前文件夹：
 
-![在终端中下载图片](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.shell-execute.png)
+![在终端中下载图片](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.onebot.shell-execute.png)
 
 ## ⚙️ 配置项
 
