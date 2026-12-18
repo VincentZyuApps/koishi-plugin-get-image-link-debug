@@ -15,8 +15,19 @@ export function apply(ctx: Context, config: Config) {
     const prefix = config.enableQuote && !useQqMarkdown ? h.quote(session.messageId).toString() : ''
     if (useQqMarkdown) {
       const markdown = '```bash\n' + text + '\n```'
-      await session.send(h('markdown', { content: markdown }).toString())
-      return
+      const payload: Record<string, any> = {
+        content: ' ',
+        msg_type: 2,
+        markdown: { content: markdown },
+        msg_id: session.messageId,
+        msg_seq: (session['qq-seq'] = (session['qq-seq'] || 0) + 1),
+      }
+      try {
+        await session.bot.internal.sendMessage(session.channelId, payload)
+        return
+      } catch (e) {
+        logger.warn('QQ markdown 发送失败，降级为普通文本：', e?.response?.body ?? e)
+      }
     }
     await session.send(prefix + text)
   }
