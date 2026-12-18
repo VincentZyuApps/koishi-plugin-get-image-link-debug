@@ -50,6 +50,14 @@ wget -O "image.png" "https://example.com/image.png"
 curl -o "image.png" "https://example.com/image.png"
 ```
 
+> [!TIP]
+> 不同类型的媒体都可以用同样的方式获取链接，例如视频和语音：
+>
+> ```shell
+> wget -O "video.mp4" "https://example.com/video.mp4"
+> curl -o "audio.mp3" "https://example.com/audio.mp3"
+> ```
+
 ## 📸 效果预览
 
 在聊天会话中回复图片并执行命令，机器人会返回可直接使用的下载命令：
