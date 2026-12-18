@@ -1,7 +1,7 @@
-{
+﻿{
   "name": "koishi-plugin-get-image-link-debug",
   "description": "🖼️ 从聊天会话提取图片、视频、语音链接并生成下载命令",
-  "version": "0.2.0-beta.1+20261218",
+  "version": "0.2.1-beta.1+20261218",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [
