@@ -18,18 +18,8 @@
 
 一个简洁的 Koishi 调试插件，用于提取消息中的图片、视频、语音（音频）或 `mface` 原始链接，并生成 wget、curl 下载命令。
 
-## 📡 平台支持情况
-
-| 平台 | 图片 image | 视频 video | 语音 / 音频 audio | 实测 |
-| --- | --- | --- | --- | --- |
-| OneBot | ✅ | ✅ `<video>` | ✅ `<audio>` | ✅ 全部通过 |
-| QQ（群聊 / 单聊，不含频道） | ✅ | ✅ `<video>` | ✅ `<audio>` | ❓ 未测 |
-| Milky | ✅ | ✅ `<video>` | ✅ `<audio>` | ❓ 未测 |
-| KOOK | ✅ | ❌ 适配器不解码 | ❌ 适配器不解码 | ❓ 未测 |
-| Discord | ✅ | ✅ `<video>` | ✅ `<record>` | ❓ 未测 |
-| Telegram | ✅ | ✅ `<video>` | ✅ `<audio>` | ❓ 未测 |
-
-> ❌ 表示对应适配器在接收方向不会解码该类型消息，插件无法提取链接；✅ 表格内标注了插件实际匹配的消息元素；实测列为作者在真实环境中的验证情况。
+> [!INFO]
+> 作者只针对 OneBot 和 Discord 平台测试了 PNG 图片、MP3 语音、MP4 视频的下载，其他格式及其他平台不保证有效。如果遇到问题，欢迎提 [PR](https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/pulls) 或 [Issue](https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/issues)。
 
 ## 🚀 使用方法
 
