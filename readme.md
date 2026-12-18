@@ -62,7 +62,13 @@ curl -o "image.png" "https://example.com/image.png"
 
 在聊天会话中回复图片并执行命令，机器人会返回可直接使用的下载命令：
 
-![在聊天会话中获取下载命令](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.onebot.bot-command.png)
+OneBot：
+
+![在聊天会话中获取下载命令（OneBot）](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.onebot.bot-command.png)
+
+Discord：
+
+![在聊天会话中获取下载命令（Discord）](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.discord.bot-command.png)
 
 将命令粘贴到终端，即可把图片下载到当前文件夹：
 
