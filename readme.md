@@ -51,7 +51,7 @@ curl -o "image.png" "https://example.com/image.png"
 ```
 
 > [!TIP]
-> 不同类型的媒体都可以用同样的方式获取链接，例如视频和语音：
+> 从 0.3.x 开始支持了视频和音频的链接获取，使用方法同理：
 >
 > ```shell
 > wget -O "video.mp4" "https://example.com/video.mp4"
