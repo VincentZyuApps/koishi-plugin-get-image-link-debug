@@ -28,7 +28,10 @@ export const usage = `
 <p>🔗 从消息中的图片、视频、语音或 <code>mface</code> 元素提取原始链接，也可以生成 wget、curl 下载命令。</p>
 
 <h3>🚀 使用方法</h3>
-<pre><code>get-link [媒体]
+<details style="${detailsStyle}">
+<summary style="${summaryStyle}"><b style="color: #2563eb;">🚀 使用方法</b></summary>
+<div style="${detailsBodyStyle}">
+<pre style="margin:8px 0;padding:10px 12px;background:var(--k-hover-bg, rgba(127, 127, 127, .12));border-radius:6px;overflow-x:auto;"><code>get-link [媒体]
 gl
 gl -w image.png
 gl --curl image.png</code></pre>
@@ -37,6 +40,8 @@ gl --curl image.png</code></pre>
   <li>🖼️ 把媒体直接附在命令后发送。</li>
   <li>⏳ 只发送命令，再在 30 秒内按提示发送媒体。</li>
 </ul>
+</div>
+</details>
 
 <h3>⌨️ 命令选项</h3>
 <ul>
