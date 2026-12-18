@@ -1,4 +1,4 @@
-# 🖼️ koishi-plugin-get-image-link-debug
+﻿# 🖼️ koishi-plugin-get-image-link-debug
 
 [![npm](https://img.shields.io/npm/v/koishi-plugin-get-image-link-debug?style=flat-square)](https://www.npmjs.com/package/koishi-plugin-get-image-link-debug)
 [![npm-download](https://img.shields.io/npm/dm/koishi-plugin-get-image-link-debug?style=flat-square)](https://npm-stat.com/charts.html?package=koishi-plugin-get-image-link-debug)
@@ -54,7 +54,7 @@ curl -o "image.png" "https://example.com/image.png"
 
 在聊天会话中回复图片并执行命令，机器人会返回可直接使用的下载命令：
 
-![在聊天会话中获取下载命令](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.%E5%9C%A8%E8%81%8A%E5%A4%A9%E4%BC%9A%E8%AF%9D%E8%BE%93%E5%85%A5%E6%8C%87%E4%BB%A4%E8%8E%B7%E5%8F%96%E5%91%BD%E4%BB%A4.png)
+![在聊天会话中获取下载命令](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.%E5%9C%A8%E8%81%8A%E5%A4%A9%E4%BC%9A%E8%AF%9D%E8%BE%93%E5%85%A5%E6%8C%87%E4%BB%A4%E8%8E%B7%E5%8F%96%E5%9B%BE%E7%89%87%E5%91%BD%E4%BB%A4.png)
 
 将命令粘贴到终端，即可把图片下载到当前文件夹：
 
