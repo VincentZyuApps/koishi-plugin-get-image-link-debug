@@ -40,22 +40,26 @@ gl --curl image.png</code></pre>
   <li>🖼️ 把媒体直接附在命令后发送。</li>
   <li>⏳ 只发送命令，再在 30 秒内按提示发送媒体。</li>
 </ul>
-</div>
-</details>
-
-<h3>⌨️ 命令选项</h3>
+<h4>⌨️ 命令选项</h4>
 <ul>
   <li>📥 <code>-w, --wget &lt;filename&gt;</code>：生成 wget 下载命令。</li>
   <li>📥 <code>-c, --curl &lt;filename&gt;</code>：生成 curl 下载命令。</li>
 </ul>
+</div>
+</details>
 
 <h3>⚙️ 配置说明</h3>
+<details style="${detailsStyle}">
+<summary style="${summaryStyle}"><b style="color: #16a34a;">⚙️ 配置说明</b></summary>
+<div style="${detailsBodyStyle}">
 <ul>
   <li>🔧 <code>enableRegisterCommand</code>：是否注册命令。</li>
   <li>⌨️ <code>commandName</code> / <code>commandAlias</code>：修改命令名和别名。</li>
   <li>💬 <code>enableQuote</code>：回复结果时是否引用原消息。</li>
   <li>💬 <code>enableQqMarkdownBashCodeBlock</code>：QQ 平台是否使用 markdown bash 代码块发送指令（启用时 QQ 平台不引用回复）。</li>
 </ul>
+</div>
+</details>
 
 <details style="${detailsStyle}">
 <summary style="${summaryStyle}"><b style="color: #d97706;">⚠️ 使用注意与平台说明</b></summary>
