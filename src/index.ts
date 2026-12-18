@@ -9,8 +9,12 @@ export function apply(ctx: Context, config: Config) {
   const logger = ctx.logger
 
   const send = async (session: any, content: string | string[]) => {
-    const prefix = config.enableQuote ? h.quote(session.messageId) : ''
+    const prefix = config.enableQuote ? h.quote(session.messageId).toString() : ''
     const text = Array.isArray(content) ? content.join('\n') : content
+    if (config.enableQqMarkdownBashCodeBlock && session.platform === 'qq' && /^```/.test(text)) {
+      await session.send(prefix + h('markdown', { content: text }).toString())
+      return
+    }
     await session.send(prefix + text)
   }
 
@@ -54,12 +58,12 @@ export function apply(ctx: Context, config: Config) {
             return
           } else {
             if (wgetFile) {
-              const wgetCmd = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = config.enableCodeBlock ? `\`\`\`\n${wgetCmd}\n\`\`\`` : wgetCmd
+              const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
+              const output = "```\n" + wgetCommandStr + "\n```"
               await send(session, output)
             } else if (curlFile) {
-              const curlCmd = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = config.enableCodeBlock ? `\`\`\`\n${curlCmd}\n\`\`\`` : curlCmd
+              const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
+              const output = "```\n" + curlCommandStr + "\n```"
               await send(session, output)
             } else {
               await send(session, urlSelect)
@@ -74,12 +78,12 @@ export function apply(ctx: Context, config: Config) {
             return
           } else {
             if (wgetFile) {
-              const wgetCmd = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = config.enableCodeBlock ? `\`\`\`\n${wgetCmd}\n\`\`\`` : wgetCmd
+              const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
+              const output = "```\n" + wgetCommandStr + "\n```"
               await send(session, output)
             } else if (curlFile) {
-              const curlCmd = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = config.enableCodeBlock ? `\`\`\`\n${curlCmd}\n\`\`\`` : curlCmd
+              const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
+              const output = "```\n" + curlCommandStr + "\n```"
               await send(session, output)
             } else {
               await send(session, urlSelect)
@@ -96,12 +100,12 @@ export function apply(ctx: Context, config: Config) {
             return
           } else {
             if (wgetFile) {
-              const wgetCmd = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = config.enableCodeBlock ? `\`\`\`\n${wgetCmd}\n\`\`\`` : wgetCmd
+              const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
+              const output = "```\n" + wgetCommandStr + "\n```"
               await send(session, output)
             } else if (curlFile) {
-              const curlCmd = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = config.enableCodeBlock ? `\`\`\`\n${curlCmd}\n\`\`\`` : curlCmd
+              const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
+              const output = "```\n" + curlCommandStr + "\n```"
               await send(session, output)
             } else {
               await send(session, urlSelect)

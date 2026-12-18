@@ -39,10 +39,10 @@ gl --curl image.png</code></pre>
 
 <h3>⚙️ 配置说明</h3>
 <ul>
-  <li>⌨️ <code>commandName</code> / <code>commandAlias</code>：修改命令名和别名。</li>
   <li>🔧 <code>enableRegisterCommand</code>：是否注册命令。</li>
+  <li>⌨️ <code>commandName</code> / <code>commandAlias</code>：修改命令名和别名。</li>
   <li>💬 <code>enableQuote</code>：回复结果时是否引用原消息。</li>
-  <li>📦 <code>enableCodeBlock</code>：是否用代码块包裹下载命令。</li>
+  <li>💬 <code>enableQqMarkdownBashCodeBlock</code>：QQ 平台是否使用 markdown bash 代码块发送指令。</li>
 </ul>
 
 <p>
