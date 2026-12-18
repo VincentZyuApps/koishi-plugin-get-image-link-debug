@@ -9,10 +9,11 @@ export function apply(ctx: Context, config: Config) {
   const logger = ctx.logger
 
   const send = async (session: any, content: string | string[]) => {
-    const prefix = config.enableQuote ? h.quote(session.messageId).toString() : ''
     const text = Array.isArray(content) ? content.join('\n') : content
-    if (config.enableQqMarkdownBashCodeBlock && session.platform === 'qq' && /^```/.test(text)) {
-      await session.send(prefix + h('markdown', { content: text }).toString())
+    const useQqMarkdown = config.enableQqMarkdownBashCodeBlock && session.platform === 'qq' && /^```/.test(text)
+    const prefix = config.enableQuote && !useQqMarkdown ? h.quote(session.messageId).toString() : ''
+    if (useQqMarkdown) {
+      await session.send(h('markdown', { content: text }).toString())
       return
     }
     await session.send(prefix + text)
@@ -59,11 +60,11 @@ export function apply(ctx: Context, config: Config) {
           } else {
             if (wgetFile) {
               const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = "```\n" + wgetCommandStr + "\n```"
+              const output = wgetCommandStr
               await send(session, output)
             } else if (curlFile) {
               const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = "```\n" + curlCommandStr + "\n```"
+              const output = curlCommandStr
               await send(session, output)
             } else {
               await send(session, urlSelect)
@@ -79,11 +80,11 @@ export function apply(ctx: Context, config: Config) {
           } else {
             if (wgetFile) {
               const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = "```\n" + wgetCommandStr + "\n```"
+              const output = wgetCommandStr
               await send(session, output)
             } else if (curlFile) {
               const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = "```\n" + curlCommandStr + "\n```"
+              const output = curlCommandStr
               await send(session, output)
             } else {
               await send(session, urlSelect)
@@ -101,11 +102,11 @@ export function apply(ctx: Context, config: Config) {
           } else {
             if (wgetFile) {
               const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = "```\n" + wgetCommandStr + "\n```"
+              const output = wgetCommandStr
               await send(session, output)
             } else if (curlFile) {
               const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = "```\n" + curlCommandStr + "\n```"
+              const output = curlCommandStr
               await send(session, output)
             } else {
               await send(session, urlSelect)
