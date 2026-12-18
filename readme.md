@@ -62,7 +62,13 @@ Discord：
 
 将命令粘贴到终端，即可把图片下载到当前文件夹：
 
-![在终端中下载图片](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.onebot.shell-execute.png)
+OneBot：
+
+![在终端中下载图片（OneBot）](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.onebot.shell-execute.png)
+
+Discord：
+
+![在终端中下载图片（Discord）](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.discord.shell-execute.png)
 
 ## ⚙️ 配置项
 
