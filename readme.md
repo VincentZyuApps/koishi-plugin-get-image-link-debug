@@ -18,7 +18,7 @@
 
 一个简洁的 Koishi 调试插件，用于提取消息中的图片、视频、语音（音频）或 `mface` 原始链接，并生成 wget、curl 下载命令。
 
-> [!INFO]
+> [!NOTE]
 > 作者只针对 OneBot 和 Discord 平台测试了 PNG 图片、MP3 语音、MP4 视频的下载，其他格式及其他平台不保证有效。如果遇到问题，欢迎提 [PR](https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/pulls) 或 [Issue](https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/issues)。
 
 ## 🚀 使用方法
