@@ -10,10 +10,12 @@ export function apply(ctx: Context, config: Config) {
 
   const send = async (session: any, content: string | string[]) => {
     const text = Array.isArray(content) ? content.join('\n') : content
-    const useQqMarkdown = config.enableQqMarkdownBashCodeBlock && session.platform === 'qq' && /^```/.test(text)
+    const isCommand = /^(wget|curl) /.test(text)
+    const useQqMarkdown = config.enableQqMarkdownBashCodeBlock && session.platform === 'qq' && isCommand
     const prefix = config.enableQuote && !useQqMarkdown ? h.quote(session.messageId).toString() : ''
     if (useQqMarkdown) {
-      await session.send(h('markdown', { content: text }).toString())
+      const markdown = '```bash\n' + text + '\n```'
+      await session.send(h('markdown', { content: markdown }).toString())
       return
     }
     await session.send(prefix + text)
