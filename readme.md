@@ -1,4 +1,4 @@
-# 🖼️ koishi-plugin-get-image-link-debug
+﻿# 🖼️ koishi-plugin-get-image-link-debug
 
 [![npm](https://img.shields.io/npm/v/koishi-plugin-get-image-link-debug?style=flat-square)](https://www.npmjs.com/package/koishi-plugin-get-image-link-debug)
 [![npm-download](https://img.shields.io/npm/dm/koishi-plugin-get-image-link-debug?style=flat-square)](https://npm-stat.com/charts.html?package=koishi-plugin-get-image-link-debug)
@@ -16,14 +16,17 @@
 <p>💬 插件使用问题 / 🐛 Bug反馈 / 👨‍💻 插件开发交流，欢迎加入QQ群：<b>1085190201</b> 🎉</p>
 <p>💡 在群里直接艾特我，回复得更快哦~ ✨</p>
 
-一个简洁的 Koishi 调试插件，用于提取消息中的图片或 `mface` 原始链接，并生成 wget、curl 下载命令。
+一个简洁的 Koishi 调试插件，用于提取消息中的图片、视频、语音（音频）或 `mface` 原始链接，并生成 wget、curl 下载命令。
+
+> [!NOTE]
+> 作者只针对 OneBot 和 Discord 平台测试了 PNG 图片、MP3 语音、MP4 视频的下载，其他格式及其他平台不保证有效。如果遇到问题，欢迎提 [PR](https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/pulls) 或 [Issue](https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/issues)。
 
 ## 🚀 使用方法
 
-默认命令为 `get-link`，别名为 `gl`。可以回复带图片的消息、将图片附在命令后，或只发送命令后在 30 秒内按提示发送图片。
+默认命令为 `get-link`，别名为 `gl`。可以回复带图片、视频或语音的消息、将媒体附在命令后，或只发送命令后在 30 秒内按提示发送。
 
 ```text
-gl                         # 输出图片链接
+gl                         # 输出媒体链接
 gl -w image.png            # 生成 wget 下载命令
 gl --wget image.png        # wget 的长选项写法
 gl -c image.png            # 生成 curl 下载命令
@@ -37,15 +40,35 @@ wget -O "image.png" "https://example.com/image.png"
 curl -o "image.png" "https://example.com/image.png"
 ```
 
+> [!TIP]
+> 从 0.3.x 开始支持了视频和音频的链接获取，使用方法同理：
+>
+> ```shell
+> wget -O "video.mp4" "https://example.com/video.mp4"
+> curl -o "audio.mp3" "https://example.com/audio.mp3"
+> ```
+
 ## 📸 效果预览
 
 在聊天会话中回复图片并执行命令，机器人会返回可直接使用的下载命令：
 
-![在聊天会话中获取下载命令](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.%E5%9C%A8%E8%81%8A%E5%A4%A9%E4%BC%9A%E8%AF%9D%E8%BE%93%E5%85%A5%E6%8C%87%E4%BB%A4%E8%8E%B7%E5%8F%96%E5%91%BD%E4%BB%A4.png)
+OneBot：
+
+![在聊天会话中获取下载命令（OneBot）](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.onebot.bot-command.png)
+
+Discord：
+
+![在聊天会话中获取下载命令（Discord）](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.discord.bot-command.png)
 
 将命令粘贴到终端，即可把图片下载到当前文件夹：
 
-![在终端中下载图片](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.%E7%84%B6%E5%90%8E%E7%B2%98%E8%B4%B4%E5%88%B0%E7%BB%88%E7%AB%AF%E5%B0%B1%E5%8F%AF%E4%BB%A5%E4%B8%8B%E8%BD%BD%E5%9B%BE%E7%89%87%E5%88%B0%E5%BD%93%E5%89%8D%E6%96%87%E4%BB%B6%E5%A4%B9%E4%BA%86%E6%8D%8F.png)
+OneBot：
+
+![在终端中下载图片（OneBot）](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.onebot.shell-execute.png)
+
+Discord：
+
+![在终端中下载图片（Discord）](https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-get-image-link-debug@master/doc/image/preview/preview.discord.shell-execute.png)
 
 ## ⚙️ 配置项
 
@@ -60,8 +83,8 @@ curl -o "image.png" "https://example.com/image.png"
 ## ⚠️ 注意事项
 
 - wget 和 curl 选项只生成命令行指令，不会由机器人执行下载。
-- 消息中有多张图片时，普通模式会输出全部链接，下载命令使用第一张图片。
-- 平台提供的临时图片链接可能会过期，请及时使用。
+- 消息中存在多个媒体时，普通模式会输出全部链接，下载命令使用第一个媒体（提取优先级：图片 → `mface` 表情 → 视频 → 语音）。
+- 平台提供的临时媒体链接可能会过期（如 QQ 官方的 rkey 链接、Milky 的 temp_url），请及时使用。
 
 <a id="wget-curl-installation"></a>
 
