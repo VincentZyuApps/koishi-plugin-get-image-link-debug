@@ -1,9 +1,12 @@
-﻿{
+{
   "name": "koishi-plugin-get-image-link-debug",
   "description": "🖼️ 从聊天会话提取图片、视频、语音链接并生成下载命令",
-  "version": "0.2.1-beta.2+20261218",
+  "version": "0.2.1-beta.3+20261219",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
+  "scripts": {
+    "prepack": "node -e \"if (require('node:fs').readFileSync('package.json', 'utf8').charCodeAt(0) === 0xFEFF) throw new Error('Koishi requires package.json to be UTF-8 without BOM')\""
+  },
   "files": [
     "lib",
     "dist"
