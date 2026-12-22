@@ -31,7 +31,12 @@ gl -w image.png            # 生成 wget 下载命令
 gl --wget image.png        # wget 的长选项写法
 gl -c image.png            # 生成 curl 下载命令
 gl --curl image.png        # curl 的长选项写法
+gl --wav-url -w audio.wav  # 只取语音的 WAV 地址（QQ 官方 Bot 平台）
+gl --silk-url -c audio.silk  # 只取语音的原始地址（通常为 SILK）
 ```
+
+> [!TIP]
+> `--wav-url` 与 `--silk-url` 只对 QQ 官方 Bot 平台的语音生效，二者互斥；显式选择优先于配置项 `qqVoiceUrlType`（默认 WAV）。QQ 未提供 WAV 地址时会明确提示改用 `--silk-url`，不会静默回退。
 
 生成的下载命令示例：
 
@@ -74,17 +79,19 @@ Discord：
 
 | 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
+| `enableRegisterCommand` | `true` | 是否注册命令 |
 | `commandName` | `get-link` | 命令名称 |
 | `commandAlias` | `gl` | 命令别名 |
-| `enableRegisterCommand` | `true` | 是否注册命令 |
 | `enableQuote` | `true` | 回复结果时是否引用原消息 |
-| `enableCodeBlock` | `false` | 是否用代码块包裹下载命令 |
+| `enableQqMarkdownBashCodeBlock` | `true` | QQ 平台是否使用 markdown bash 代码块发送指令 |
+| `qqVoiceUrlType` | `wav` | QQ 平台语音链接类型：`wav`（腾讯转换地址）或 `silk`（原始语音） |
 
 ## ⚠️ 注意事项
 
 - wget 和 curl 选项只生成命令行指令，不会由机器人执行下载。
 - 消息中存在多个媒体时，普通模式会输出全部链接，下载命令使用第一个媒体（提取优先级：图片 → `mface` 表情 → 视频 → 语音）。
 - 平台提供的临时媒体链接可能会过期（如 QQ 官方的 rkey 链接、Milky 的 temp_url），请及时使用。
+- QQ 官方 Bot 平台的原始语音通常为 SILK 编码（即使扩展名是 `.mp3`）。需要 WAV 格式时优先使用 `--wav-url` 或默认配置；腾讯的 WAV 地址可能缺失。已下载 SILK 文件可用仓库内离线脚本转换，见 [scripts/README.md](scripts/README.md)。
 
 <a id="wget-curl-installation"></a>
 

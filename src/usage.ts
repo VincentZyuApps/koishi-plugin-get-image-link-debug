@@ -44,7 +44,10 @@ gl --curl image.png</code></pre>
 <ul>
   <li>📥 <code>-w, --wget &lt;filename&gt;</code>：生成 wget 下载命令。</li>
   <li>📥 <code>-c, --curl &lt;filename&gt;</code>：生成 curl 下载命令。</li>
+  <li>🎵 <code>--wav-url</code>：优先获取语音的 WAV 地址（QQ 官方 Bot 平台）。</li>
+  <li>📦 <code>--silk-url</code>：获取语音的原始地址（通常为 SILK）。</li>
 </ul>
+<p>💡 <code>--wav-url</code> 与 <code>--silk-url</code> 互斥；显式选择优先于配置项 <code>qqVoiceUrlType</code>。</p>
 </div>
 </details>
 
@@ -57,6 +60,7 @@ gl --curl image.png</code></pre>
   <li>⌨️ <code>commandName</code> / <code>commandAlias</code>：修改命令名和别名。</li>
   <li>💬 <code>enableQuote</code>：回复结果时是否引用原消息。</li>
   <li>💬 <code>enableQqMarkdownBashCodeBlock</code>：QQ 平台是否使用 markdown bash 代码块发送指令（启用时 QQ 平台不引用回复）。</li>
+  <li>🗣️ <code>qqVoiceUrlType</code>：QQ 平台语音链接类型，<code>wav</code>（腾讯转换地址，默认）或 <code>silk</code>（原始语音）。</li>
 </ul>
 </div>
 </details>
@@ -68,6 +72,7 @@ gl --curl image.png</code></pre>
 <p><b>🖼️ 多媒体消息：</b>消息中存在多个媒体时，普通模式会输出全部链接，下载命令使用第一个媒体（提取优先级：图片 → mface 表情 → 视频 → 语音）。</p>
 <p><b>⏳ 链接时效：</b>平台提供的临时媒体链接可能会过期（如 QQ 官方的 rkey 链接），请及时使用。</p>
 <p><b>💬 QQ 平台 markdown：</b>开启 <code>enableQqMarkdownBashCodeBlock</code> 后，QQ 官方 Bot 平台的下载命令会以 markdown 代码块形式发送（不引用回复）；该行为依赖适配器 <code>koishi-plugin-adapter-qq-crack</code> 的 markdown 支持，其他平台不受影响。</p>
+<p><b>🗣️ QQ 语音格式：</b>QQ 官方 Bot 平台的原始语音通常为 SILK 编码（即使扩展名是 .mp3）。需要 WAV 时优先使用 <code>--wav-url</code> 或默认配置；腾讯的 WAV 地址可能缺失，此时会提示改用 <code>--silk-url</code>。已下载的 SILK 文件可在本机用仓库内离线脚本 <code>scripts/silk-to-wav.mjs</code> 转换为 WAV，详见 <a href="https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/blob/master/scripts/README.md" target="_blank">scripts/README.md</a>。</p>
 <p><b>🧪 调试提示：</b>本插件主要面向调试场景，作者只针对 OneBot 和 Discord 平台测试了 PNG 图片、MP3 语音、MP4 视频的下载，其他格式及其他平台不保证有效。遇到问题欢迎提 PR 或 Issue。</p>
 </div>
 </details>
