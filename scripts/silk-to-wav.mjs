@@ -7,7 +7,7 @@
 //   node scripts/silk-to-wav.mjs audio.slk output.wav
 //   node scripts/silk-to-wav.mjs misnamed.mp3 output.wav
 
-import { isSilk, decode } from 'silk-wasm'
+import { decode } from 'silk-wasm'
 import { readFileSync, writeFileSync, openSync, closeSync, mkdirSync } from 'node:fs'
 import { parse, dirname, join } from 'node:path'
 
@@ -27,32 +27,33 @@ try {
 }
 if (!inputBuffer.length) fail('输入文件为空。')
 
-// QQ 样本以 0x02 前缀 + #!SILK_V3 开头，isSilk 已兼容该格式。
-let silkBuffer = inputBuffer
-if (!(await isSilk(silkBuffer))) {
-  // 尝试去掉 0x02 前缀再检测。
-  if (inputBuffer[0] === 0x02) {
-    const withoutPrefix = inputBuffer.subarray(1)
-    if (await isSilk(withoutPrefix)) {
-      silkBuffer = withoutPrefix
-    } else {
-      fail('输入文件不是 SILK 格式（无法识别 #!SILK_V3 文件头）。')
-    }
-  } else {
-    fail('输入文件不是 SILK 格式（无法识别 #!SILK_V3 文件头）。')
-  }
+const magic = Buffer.from('#!SILK_V3')
+const offset = inputBuffer[0] === 0x02 || inputBuffer[0] === 0x03 ? 1 : 0
+if (!inputBuffer.subarray(offset, offset + magic.length).equals(magic)) {
+  fail('输入文件不是 SILK 格式（无法识别 #!SILK_V3 文件头）。')
 }
+
+// 解码库对只有文件头或帧被截断的输入也可能输出 PCM。先逐帧校验长度。
+let hasAudio = false
+for (let pos = offset + magic.length; pos < inputBuffer.length;) {
+  if (pos + 2 > inputBuffer.length) fail('SILK 帧长度字段不完整。')
+  const size = inputBuffer.readInt16LE(pos)
+  pos += 2
+  if (size === -1 && pos === inputBuffer.length) break // 标准 SILK 文件可带结束标记
+  if (size < 0 || pos + size > inputBuffer.length) fail('SILK 帧长度无效或文件已截断。')
+  if (size > 0) hasAudio = true
+  pos += size
+}
+if (!hasAudio) fail('SILK 文件没有音频帧。')
+
+// silk-wasm 3.7.1 能识别 0x03 文件头，但解码时需要 QQ 的 0x02 前缀。
+// 仅修改通过完整文件头校验的内存缓冲区，保留源文件及全部帧数据。
+if (inputBuffer[0] === 0x03) inputBuffer[0] = 0x02
 
 const SAMPLE_RATE = 24000
 let pcm
 try {
-  const result = await decode(silkBuffer, SAMPLE_RATE)
-  // decode 返回的 data 可能来自更大的底层 ArrayBuffer，必须保留有效区间。
-  pcm = result.data instanceof Uint8Array
-    ? (result.data.byteOffset === 0 && result.data.byteLength === result.data.buffer.byteLength
-      ? result.data
-      : new Uint8Array(result.data.buffer, result.data.byteOffset, result.data.byteLength))
-    : new Uint8Array(result.data)
+  pcm = (await decode(inputBuffer, SAMPLE_RATE)).data
 } catch (e) {
   fail(`SILK 解码失败：${e?.message ?? e}`)
 }

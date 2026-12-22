@@ -4,7 +4,7 @@
 
 - 仅读取本地文件，不发起任何网络请求
 - 无需 FFmpeg 或 Koishi，Node.js 18+ 即可
-- 按文件头识别 SILK 格式（兼容 QQ 样本开头的 `0x02` 前缀），不依赖文件扩展名
+- 按文件头识别 SILK V3，兼容 QQ 样本的 `0x02` 和 `0x03` 前缀。脚本只在内存中处理前缀，保留原文件
 
 ## 用法
 
@@ -12,10 +12,11 @@
 node scripts/silk-to-wav.mjs audio.silk
 node scripts/silk-to-wav.mjs audio.slk output.wav
 node scripts/silk-to-wav.mjs misnamed.mp3 output.wav
+node scripts/silk-to-wav.mjs misnamed.wav decoded.wav
 ```
 
 - 省略输出文件时，默认在输入文件同目录生成同名 `.wav`
-- 目标文件已存在时拒绝覆盖（独占写入）
+- 目标文件已存在时拒绝覆盖。若原始 SILK 误存为 `.wav`，请显式指定另一个输出文件名
 - 解码失败或非 SILK 文件以非零退出码结束，不会留下伪 WAV
 
 ## 获取 SILK 文件
