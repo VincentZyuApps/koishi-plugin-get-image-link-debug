@@ -1,5 +1,6 @@
 ﻿import { Context, h } from 'koishi'
 import { Config } from './config'
+import { extractMedia, pickVoiceTarget, VoiceUrlType } from './media'
 
 export const name = 'get-image-link-debug'
 export { Config }
@@ -32,25 +33,40 @@ export function apply(ctx: Context, config: Config) {
     await session.send(prefix + text)
   }
 
-  const extractUrl = (content: string) => {
-    const urls = h.select(content, 'img').map(item => item.attrs.src)
-    if (urls?.length > 0) {
-      return urls
+  const resolveUrl = (content: string, voiceType?: VoiceUrlType) => {
+    const targets = extractMedia(content)
+    if (voiceType) {
+      // 明确选择语音时优先取语音，其余媒体作为候选
+      const picked = pickVoiceTarget(targets, voiceType)
+      if (picked.ok) return [picked.target.url]
+      if (picked.missingWav) return null
     }
-    const mfaceUrls = h.select(content, 'mface').map(item => item.attrs.url)
-    if (mfaceUrls?.length > 0) {
-      return mfaceUrls
+    if (!targets.length) return null
+    return targets.map(t => t.url)
+  }
+
+  const outputResult = async (session: any, urls: string[], wgetFile?: string, curlFile?: string) => {
+    if (wgetFile) {
+      await send(session, `wget -O "${wgetFile}" "${urls[0]}"`)
+    } else if (curlFile) {
+      await send(session, `curl -o "${curlFile}" "${urls[0]}"`)
+    } else {
+      await send(session, urls)
     }
-    const videoUrls = h.select(content, 'video').map(item => item.attrs.src)
-    if (videoUrls?.length > 0) {
-      return videoUrls
+  }
+
+  const handleInput = async (session: any, content: string, wgetFile?: string, curlFile?: string, voiceType?: VoiceUrlType, emptyHint?: string) => {
+    const urls = resolveUrl(content, voiceType)
+    if (!urls) {
+      const picked = voiceType ? pickVoiceTarget(extractMedia(content), voiceType) : null
+      if (picked?.missingWav) {
+        await send(session, '🗣️ QQ 未提供 WAV 地址，可用 --silk-url 获取原始语音。')
+        return
+      }
+      await send(session, emptyHint ?? '📛 请回复带有图片、视频或语音的消息。')
+      return
     }
-    const audioUrls = h.select(content, 'audio').map(item => item.attrs.src)
-    if (audioUrls?.length > 0) {
-      return audioUrls
-    }
-    const recordUrls = h.select(content, 'record').map(item => item.attrs.src)
-    return recordUrls?.length > 0 ? recordUrls : null
+    await outputResult(session, urls, wgetFile, curlFile)
   }
 
   if (config.enableRegisterCommand) {
@@ -58,74 +74,35 @@ export function apply(ctx: Context, config: Config) {
       .alias(config.commandAlias)
       .option('wget', '-w, --wget <filename:string> 输出 wget 下载命令')
       .option('curl', '-c, --curl <filename:string> 输出 curl 下载命令')
+      .option('wavUrl', '--wav-url 优先获取语音的 WAV 地址')
+      .option('silkUrl', '--silk-url 获取语音的原始地址')
       .action(async ({ session, options }, 图片) => {
         const wgetFile = (options as any).wget as string | undefined
         const curlFile = (options as any).curl as string | undefined
+        const wantWav = Boolean((options as any).wavUrl)
+        const wantSilk = Boolean((options as any).silkUrl)
+        if (wantWav && wantSilk) {
+          await send(session, '⚠️ --wav-url 与 --silk-url 只能选择一种地址。')
+          return
+        }
+        const voiceType: VoiceUrlType | undefined = wantWav ? 'wav' : wantSilk ? 'silk' : undefined
         const quoteMessage = session.quote?.content
-        let urlSelect
 
         if (quoteMessage) {
-          urlSelect = extractUrl(quoteMessage)
           logger.info('触发回复的目标消息内容： ', quoteMessage)
-          if (!urlSelect) {
-            await send(session, '📛 请回复带有图片、视频或语音的消息。')
-            return
-          } else {
-            if (wgetFile) {
-              const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = wgetCommandStr
-              await send(session, output)
-            } else if (curlFile) {
-              const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = curlCommandStr
-              await send(session, output)
-            } else {
-              await send(session, urlSelect)
-            }
-            return
-          }
+          await handleInput(session, quoteMessage, wgetFile, curlFile, voiceType)
         } else if (图片) {
-          urlSelect = extractUrl(图片)
-          logger.info('用户直接输入的图片内容为： ', urlSelect)
-          if (!urlSelect) {
-            await send(session, '📛 请回复带有图片、视频或语音的消息。')
-            return
-          } else {
-            if (wgetFile) {
-              const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = wgetCommandStr
-              await send(session, output)
-            } else if (curlFile) {
-              const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = curlCommandStr
-              await send(session, output)
-            } else {
-              await send(session, urlSelect)
-            }
-            return
-          }
+          logger.info('用户直接输入的媒体内容： ', 图片)
+          await handleInput(session, 图片, wgetFile, curlFile, voiceType)
         } else {
           await send(session, '🖼️ 请发送图片、视频或语音：')
           const image = await session.prompt(30000)
-          urlSelect = extractUrl(image)
           logger.info('用户输入： ', image)
-          if (!urlSelect) {
-            await send(session, '❌ 输入的内容无效。')
-            return
-          } else {
-            if (wgetFile) {
-              const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = wgetCommandStr
-              await send(session, output)
-            } else if (curlFile) {
-              const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = curlCommandStr
-              await send(session, output)
-            } else {
-              await send(session, urlSelect)
-            }
+          if (!image) {
+            await send(session, '❌ 输入超时或内容无效。')
             return
           }
+          await handleInput(session, image, wgetFile, curlFile, voiceType, '❌ 输入的内容无效。')
         }
       })
   }
