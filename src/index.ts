@@ -1,4 +1,4 @@
-﻿import { Context, h } from 'koishi'
+import { Context, h, Session } from 'koishi'
 import { Config } from './config'
 import { extractMedia, selectMedia, VoiceUrlType } from './media'
 
@@ -9,28 +9,24 @@ export { usage } from './usage'
 export function apply(ctx: Context, config: Config) {
   const logger = ctx.logger
 
-  const send = async (session: any, content: string | string[]) => {
+  const send = async (session: Session, content: string | string[]) => {
     const text = Array.isArray(content) ? content.join('\n') : content
     const isCommand = /^(wget|curl) /.test(text)
     const useQqMarkdown = config.enableQqMarkdownBashCodeBlock && session.platform === 'qq' && isCommand
-    const prefix = config.enableQuote && !useQqMarkdown ? h.quote(session.messageId).toString() : ''
     if (useQqMarkdown) {
       const markdown = '```bash\n' + text + '\n```'
-      const payload: Record<string, any> = {
-        content: ' ',
-        msg_type: 2,
-        markdown: { content: markdown },
-        msg_id: session.messageId,
-        msg_seq: (session['qq-seq'] = (session['qq-seq'] || 0) + 1),
-      }
       try {
-        await session.bot.internal.sendMessage(session.channelId, payload)
+        // 传入原会话，让适配器选择群聊或私聊接口，并与追问共用回复序号。
+        // 用子节点传正文。bot.sendMessage 会抛出发送错误，便于回退到普通文本。
+        const element = h('markdown', h.text(markdown))
+        await session.bot.sendMessage(session.channelId, element, session.event.referrer, { session })
         return
-      } catch (e) {
-        logger.warn('QQ markdown 发送失败，降级为普通文本：', e?.response?.body ?? e)
+      } catch {
+        logger.warn('QQ Markdown 发送失败，改用普通文本。')
       }
     }
-    await session.send(prefix + text)
+    const message = h.text(text)
+    await session.send(config.enableQuote && !useQqMarkdown ? [h.quote(session.messageId), message] : message)
   }
 
   if (config.enableRegisterCommand) {
@@ -65,7 +61,6 @@ export function apply(ctx: Context, config: Config) {
             return
           }
         }
-        logger.info('提取媒体内容：', content)
         const voiceOnly = isQq && explicit
         const { urls, missingWav } = selectMedia(extractMedia(content), {
           voiceType, voiceOnly, download: Boolean(wget || curl),
