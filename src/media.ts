@@ -32,25 +32,26 @@ export function extractMedia(content: string): MediaTarget[] {
   return targets
 }
 
-export interface VoicePickResult {
-  ok: boolean
-  target?: MediaTarget
-  /** 缺少 WAV 时提示用户使用 --silk-url */
-  missingWav?: boolean
+interface Selection {
+  voiceType?: VoiceUrlType
+  voiceOnly: boolean
+  download: boolean
 }
 
-/**
- * 按选择类型从媒体列表中取语音目标。
- * - 显式 wav：优先取有 wavUrl 的语音；没有时返回 missingWav
- * - 显式 silk：取原始 src；旧适配器只有 src 时也可用
- */
-export function pickVoiceTarget(targets: MediaTarget[], type: VoiceUrlType): VoicePickResult {
-  const voices = targets.filter(t => t.type === 'audio' || t.type === 'record')
-  if (!voices.length) return { ok: false }
-  if (type === 'wav') {
-    const found = voices.find(v => v.wavUrl)
-    if (!found) return { ok: false, missingWav: true, target: voices[0] }
-    return { ok: true, target: { ...found, url: found.wavUrl } }
+/** 默认配置只替换语音地址，显式选项才从混合消息中单独选一条语音。 */
+export function selectMedia(targets: MediaTarget[], { voiceType, voiceOnly, download }: Selection) {
+  const urls: string[] = []
+  let missingWav = false
+  for (const target of targets) {
+    const voice = target.type === 'audio' || target.type === 'record'
+    if (voiceOnly && !voice) continue
+    const url = voice && voiceType === 'wav' ? target.wavUrl?.trim() : target.url
+    if (url) {
+      urls.push(url)
+      if (voiceOnly || download) break
+    } else {
+      missingWav = true
+    }
   }
-  return { ok: true, target: voices[0] }
+  return { urls, missingWav }
 }

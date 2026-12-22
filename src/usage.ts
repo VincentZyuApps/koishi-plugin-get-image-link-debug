@@ -44,10 +44,14 @@ gl --curl image.png</code></pre>
 <ul>
   <li>📥 <code>-w, --wget &lt;filename&gt;</code>：生成 wget 下载命令。</li>
   <li>📥 <code>-c, --curl &lt;filename&gt;</code>：生成 curl 下载命令。</li>
-  <li>🎵 <code>--wav-url</code>：优先获取语音的 WAV 地址（QQ 官方 Bot 平台）。</li>
-  <li>📦 <code>--silk-url</code>：获取语音的原始地址（通常为 SILK）。</li>
 </ul>
-<p>💡 <code>--wav-url</code> 与 <code>--silk-url</code> 互斥；显式选择优先于配置项 <code>qqVoiceUrlType</code>。</p>
+<h4>🐧 语音选项（仅 QQ 官方机器人生效）</h4>
+<ul>
+  <li>🎵 <code>--wav-url</code>：只取 QQ 语音的 WAV 地址。</li>
+  <li>📦 <code>--silk-url</code>：只取 QQ 语音的原始地址（通常为 SILK）。</li>
+</ul>
+<p>💡 不传选项时按 <code>qqVoiceUrlType</code> 选择语音地址（默认 WAV）。<code>--wav-url</code> 与 <code>--silk-url</code> 互斥，可临时覆盖配置。文件名不会改变音频格式。</p>
+<p>其他平台忽略以上两个参数和语音配置，即使同时传入也只在 debug 日志中提示。</p>
 </div>
 </details>
 

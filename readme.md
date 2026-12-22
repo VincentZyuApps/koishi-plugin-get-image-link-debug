@@ -36,7 +36,9 @@ gl --silk-url -c audio.silk  # 只取语音的原始地址（通常为 SILK）
 ```
 
 > [!TIP]
-> `--wav-url` 与 `--silk-url` 只对 QQ 官方 Bot 平台的语音生效，二者互斥；显式选择优先于配置项 `qqVoiceUrlType`（默认 WAV）。QQ 未提供 WAV 地址时会明确提示改用 `--silk-url`，不会静默回退。
+> 在 QQ 官方机器人上，`gl` 和 `gl -w audio.wav` 按 `qqVoiceUrlType` 选择语音地址，默认选 WAV。文件名只决定保存名称，不能转换格式。
+> 显式使用 `--wav-url` 或 `--silk-url` 时只提取语音，两者互斥。QQ 未提供 WAV 地址时会提示改用 `--silk-url`。
+> 其他平台忽略这两个参数及语音配置，即使同时传入也保留原有行为，仅在 debug 日志中提示。
 
 生成的下载命令示例：
 

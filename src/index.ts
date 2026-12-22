@@ -1,6 +1,6 @@
 ﻿import { Context, h } from 'koishi'
 import { Config } from './config'
-import { extractMedia, pickVoiceTarget, VoiceUrlType } from './media'
+import { extractMedia, selectMedia, VoiceUrlType } from './media'
 
 export const name = 'get-image-link-debug'
 export { Config }
@@ -33,76 +33,55 @@ export function apply(ctx: Context, config: Config) {
     await session.send(prefix + text)
   }
 
-  const resolveUrl = (content: string, voiceType?: VoiceUrlType) => {
-    const targets = extractMedia(content)
-    if (voiceType) {
-      // 明确选择语音时优先取语音，其余媒体作为候选
-      const picked = pickVoiceTarget(targets, voiceType)
-      if (picked.ok) return [picked.target.url]
-      if (picked.missingWav) return null
-    }
-    if (!targets.length) return null
-    return targets.map(t => t.url)
-  }
-
-  const outputResult = async (session: any, urls: string[], wgetFile?: string, curlFile?: string) => {
-    if (wgetFile) {
-      await send(session, `wget -O "${wgetFile}" "${urls[0]}"`)
-    } else if (curlFile) {
-      await send(session, `curl -o "${curlFile}" "${urls[0]}"`)
-    } else {
-      await send(session, urls)
-    }
-  }
-
-  const handleInput = async (session: any, content: string, wgetFile?: string, curlFile?: string, voiceType?: VoiceUrlType, emptyHint?: string) => {
-    const urls = resolveUrl(content, voiceType)
-    if (!urls) {
-      const picked = voiceType ? pickVoiceTarget(extractMedia(content), voiceType) : null
-      if (picked?.missingWav) {
-        await send(session, '🗣️ QQ 未提供 WAV 地址，可用 --silk-url 获取原始语音。')
-        return
-      }
-      await send(session, emptyHint ?? '📛 请回复带有图片、视频或语音的消息。')
-      return
-    }
-    await outputResult(session, urls, wgetFile, curlFile)
-  }
-
   if (config.enableRegisterCommand) {
     ctx.command(`${config.commandName} [媒体]`)
       .alias(config.commandAlias)
       .option('wget', '-w, --wget <filename:string> 输出 wget 下载命令')
       .option('curl', '-c, --curl <filename:string> 输出 curl 下载命令')
-      .option('wavUrl', '--wav-url 优先获取语音的 WAV 地址')
-      .option('silkUrl', '--silk-url 获取语音的原始地址')
-      .action(async ({ session, options }, 图片) => {
-        const wgetFile = (options as any).wget as string | undefined
-        const curlFile = (options as any).curl as string | undefined
-        const wantWav = Boolean((options as any).wavUrl)
-        const wantSilk = Boolean((options as any).silkUrl)
-        if (wantWav && wantSilk) {
-          await send(session, '⚠️ --wav-url 与 --silk-url 只能选择一种地址。')
-          return
+      .option('wavUrl', '--wav-url 只取 QQ 语音的 WAV 地址')
+      .option('silkUrl', '--silk-url 只取 QQ 语音的原始地址')
+      .action(async ({ session, options }, media) => {
+        const { wget, curl, wavUrl, silkUrl } = options
+        const explicit = Boolean(wavUrl || silkUrl)
+        const isQq = session.platform === 'qq'
+        let voiceType: VoiceUrlType | undefined
+        if (isQq) {
+          if (wavUrl && silkUrl) {
+            await send(session, '⚠️ --wav-url 与 --silk-url 只能选择一种地址。')
+            return
+          }
+          voiceType = wavUrl ? 'wav' : silkUrl ? 'silk' : config.qqVoiceUrlType
+        } else if (explicit) {
+          logger.debug('当前平台 %s 不支持 QQ 语音地址选择，已忽略 --wav-url / --silk-url 参数。', session.platform)
         }
-        const voiceType: VoiceUrlType | undefined = wantWav ? 'wav' : wantSilk ? 'silk' : undefined
-        const quoteMessage = session.quote?.content
 
-        if (quoteMessage) {
-          logger.info('触发回复的目标消息内容： ', quoteMessage)
-          await handleInput(session, quoteMessage, wgetFile, curlFile, voiceType)
-        } else if (图片) {
-          logger.info('用户直接输入的媒体内容： ', 图片)
-          await handleInput(session, 图片, wgetFile, curlFile, voiceType)
-        } else {
+        let content = session.quote?.content || media
+        const prompted = !content
+        if (prompted) {
           await send(session, '🖼️ 请发送图片、视频或语音：')
-          const image = await session.prompt(30000)
-          logger.info('用户输入： ', image)
-          if (!image) {
+          content = await session.prompt(30000)
+          if (!content) {
             await send(session, '❌ 输入超时或内容无效。')
             return
           }
-          await handleInput(session, image, wgetFile, curlFile, voiceType, '❌ 输入的内容无效。')
+        }
+        logger.info('提取媒体内容：', content)
+        const voiceOnly = isQq && explicit
+        const { urls, missingWav } = selectMedia(extractMedia(content), {
+          voiceType, voiceOnly, download: Boolean(wget || curl),
+        })
+        const wavHint = '🗣️ QQ 未提供 WAV 地址，可用 --silk-url 获取原始语音。'
+        if (!urls.length) {
+          if (missingWav) await send(session, wavHint)
+          else if (voiceOnly) await send(session, '🗣️ 消息中没有可提取的语音。')
+          else await send(session, prompted ? '❌ 输入的内容无效。' : '📛 请回复带有图片、视频或语音的消息。')
+        } else if (wget) {
+          await send(session, `wget -O "${wget}" "${urls[0]}"`)
+        } else if (curl) {
+          await send(session, `curl -o "${curl}" "${urls[0]}"`)
+        } else {
+          if (missingWav && !voiceOnly) urls.push(wavHint)
+          await send(session, urls)
         }
       })
   }
