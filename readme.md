@@ -160,3 +160,7 @@ which curl
 wget --version
 curl --version
 ```
+
+## 🧪 运行回归测试
+
+在 Koishi 工作区根目录执行 `yarn build get-image-link-debug`，再执行 `yarn workspace koishi-plugin-get-image-link-debug test`。测试使用刚构建的 `lib` 和合成语音，无需登录机器人。
