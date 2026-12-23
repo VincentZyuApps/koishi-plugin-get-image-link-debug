@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QQ 官 Bot 音视频适配计划 · Koishi / gl</title>
+<style>
+:root{--ink:#112d37;--sub:#49666d;--teal:#00675a;--line:#d1dfda;--dim:#e8f3ed;--mono:Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:14px}body{margin:0;background:#f5f7f4;color:var(--ink);font:16px/1.76 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+main,header>div,footer{width:min(1136px,92%);margin:auto}
+header{background:#102f38;color:white;border-bottom:5px solid #70d3b1}
+header>div{position:relative;padding:28px 0 34px}header p{max-width:680px;color:#d2e3e4;margin:12px 0 0}header a{color:#a4ebcc}
+.meta{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font:600 13px/1.6 var(--mono);letter-spacing:.04em;color:#b9e6d4}
+.meta span{border:1px solid #52737b;border-radius:5px;padding:3px 9px}.meta a{margin-left:auto}
+h1,h2,h3{line-height:1.4}h1{font-size:clamp(29px,3.6vw,44px);margin:23px 0 0}
+svg{position:absolute;right:0;top:36%;width:25%;height:50%;color:#84debc}
+main{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;align-items:start;padding:30px 0 16px}
+nav{position:sticky;top:22px;display:grid;gap:4px}nav a{text-decoration:none;color:var(--sub);padding:7px 6px 7px 12px;border-left:3px solid transparent;font-size:14px}nav a.active,nav a:hover{color:var(--teal);background:var(--dim);border-color:var(--teal)}
+nav small{font-weight:700;margin:0 0 8px 14px}
+article{min-width:0}section{margin-bottom:24px;padding:clamp(17px,3vw,30px);background:white;border:1px solid var(--line);border-radius:14px}
+h2{font-size:24px;margin:0 0 16px;display:flex;align-items:baseline;gap:12px}h2 b{font:600 16px var(--mono);color:var(--teal)}
+h3{font-size:18px;margin:22px 0 8px}p{margin:9px 0 14px}ul,ol{padding-left:1.4em;margin:10px 0}li{margin:7px 0}li::marker{color:var(--teal);font-weight:bold}
+code,pre{font:.91em/1.6 var(--mono)}code{padding:2px 5px;background:#edf3f1;color:#145647;border-radius:4px}pre{white-space:pre-wrap;background:#112f38;color:#e2f4ef;padding:15px 18px;border-radius:9px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid>div{min-width:0;padding:17px;background:#f2f7f4;border-radius:9px}.grid p:last-child{margin-bottom:0}.grid h3{margin:0 0 8px}
+.alert,.tip{font-size:15px;border-left:4px solid #ca7227;background:#fff6e8;padding:12px 16px;color:#743a10;margin:14px 0 0}.tip{background:var(--dim);border-color:#168672;color:#115044}
+table{width:100%;border-collapse:collapse;text-align:left;margin:12px 0;font-size:15px}th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#edf4f0}
+.demo{background:#f3f7f5;padding:18px;border:1px solid var(--line);border-radius:10px}.row{display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center}label{cursor:pointer}
+fieldset{min-width:0;padding:0;border:0;margin:0 0 13px}legend{font-size:14px;color:var(--sub);font-weight:bold;margin-bottom:6px}input{accent-color:var(--teal);margin:0 5px 0 0;vertical-align:middle}button{color:var(--teal);border:1px solid #7ab8aa;border-radius:6px;background:#fff;font:inherit;font-size:14px;cursor:pointer;padding:5px 12px}
+.demo pre{margin-bottom:0}small{color:var(--sub);font-size:14px}#checks label{display:flex;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;align-items:baseline}#checks input{flex:none}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}footer{color:var(--sub);padding:0 0 36px;text-align:right;font-size:14px}
+@media(max-width:990px){main{display:block;padding-top:14px}nav{display:flex;flex-wrap:wrap;position:static;gap:2px;margin:0 0 15px}nav small,svg{display:none}nav a{padding:6px 10px 6px 7px}section{margin-bottom:16px}}
+@media(max-width:650px){body{font-size:15px}.grid{grid-template-columns:1fr}.meta a{margin-left:0}h2{font-size:21px}.demo{padding:13px}table,tbody,tr,td{display:block}thead{display:none}tr{padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:4px 0}td:first-child{font-weight:650;color:var(--teal)}}
+@media print{header{background:white;color:var(--ink)}header p,.meta,header a{color:var(--ink)}main{display:block;width:100%}nav,svg,.demo,button,footer{display:none}section{padding:0;border:0}pre{background:#f1f5f3;color:black}h2,h3{break-after:avoid}tr,pre,.grid>div{break-inside:avoid}}
+</style>
+</head>
+<body id="top">
+<header><div>
+<div class="meta">KOISHI / QQ · 2026-12-23 <span>开发计划 · 待实现</span><a href="./README.md">简明版 README.md ↗</a></div>
+<h1>让 gl 识别 QQ 视频，选对语音链接</h1>
+<p>适配器保留媒体字段，gl 负责选择下载地址。需要把已下载的 SILK 转成 WAV 时，用户在本机运行独立脚本。机器人不下载、不解码、不托管文件。</p>
+<svg viewBox="0 0 280 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M6 47v6m12-12v18m12-26v34m12-48v62m12-42v22m12-38v54m12-69v84m12-63v42m12-32v22m12-14v6m12-9v12m12-26v40m12-55v70m12-46v22m12-14v6"/><rect x="202" y="22" width="71" height="56" rx="11" stroke-width="3"/><path d="M231 39l17 11-17 11z" fill="currentColor" stroke-width="2"/></svg>
+</div></header>
+<main>
+<nav aria-label="章节"><small>阅读导航</small>
+<a href="#findings">01　故障与证据</a><a href="#choice">02　链接选择</a><a href="#adapter">03　适配器 PR</a><a href="#gl">04　gl 插件 PR</a><a href="#offline">05　离线解码</a><a href="#delivery">06　分支与联调</a><a href="#tests">07　验收清单</a><a href="#sources">08　文档与源码</a>
+</nav>
+<article>
+<section id="findings">
+<h2><b>01</b>先分清两种故障</h2>
+<div class="grid"><div><h3>视频 · 提取前就丢失</h3>
+<p>用户引用群视频执行 <code>gl -w danking.qq.mp4</code>。官 Bot 提示“请发送图片、视频或语音”，截图里的两条下载命令来自其他机器人。</p>
+<p>模拟 <code>video/mp4</code> 附件时，现有解码器不生成视频元素。gl 读到空引用，进入 30 秒追问。旧值 <code>video</code> 可以正常生成命令。</p></div>
+<div><h3>语音 · 下载成功，后缀有误</h3>
+<p>样本虽名为 <code>.mp3</code>，文件头却是 <code>0x02 + #!SILK_V3</code>。本机 LibVLC 3.0.23 对同一内容使用 .mp3、.silk、.slk 均没解出音频，转为 WAV 后正常。</p>
+<p>原文件 4,927 B，可解出 52,800 B PCM，封装 WAV 后 52,844 B。样本长约 1.1 秒。下载命令只指定文件名。</p></div></div>
+<p class="alert"><strong>真机仍需确认</strong>　仅有引用 ID 时也会触发相同提示。先检查脱敏后的 <code>msg_elements[].attachments[].content_type</code> 和 URL 是否存在，再判断是类型漏解还是腾讯没有附带原视频。官方列出 WAV 字段，不能据此保证每条语音都有 WAV。</p>
+<p>排查只记录事件类型、是否引用、附件数量、类型、大小、地址是否存在和最终元素类型。避免输出整段消息、真实 URL、rkey、用户标识或 ASR 原文。测试夹具使用虚构数据。</p>
+</section>
+<section id="choice">
+<h2><b>02</b>选择语音链接的规则</h2>
+<p>仅对 QQ 官 Bot 的语音生效。<code>qqVoiceUrlType</code> 默认 <code>wav</code>，可改为 <code>silk</code>。指令选项只影响本次请求。缺少 WAV 时明确提示，不偷偷换成原始文件。</p>
+<div class="demo">
+<strong>试一试预期的指令行为</strong>
+<p><small>离线演示。假设已有一条 QQ 语音，示例地址不发起网络请求。演示自动配对文件后缀，真实指令保留用户指定的文件名。</small></p>
+<form id="simulate">
+<fieldset><legend>控制台默认值</legend><div class="row">
+<label><input type="radio" name="pref" value="wav" checked>WAV</label>
+<label><input type="radio" name="pref" value="silk">原始语音</label>
+<label><input type="checkbox" name="hasWav" checked>腾讯提供 WAV</label></div></fieldset>
+<fieldset><legend>本次选择（可同时勾选以检查冲突）</legend><div class="row">
+<label><input type="checkbox" name="wav">--wav-url</label>
+<label><input type="checkbox" name="silk">--silk-url</label></div></fieldset>
+<fieldset><legend>输出方式</legend><div class="row">
+<label><input type="radio" name="mode" value="url" checked>仅链接</label><label><input type="radio" name="mode" value="wget">wget</label><label><input type="radio" name="mode" value="curl">curl</label><button type="reset">还原默认值</button></div></fieldset>
+<pre id="example" aria-live="polite">gl
+→ https://example.invalid/voice.wav</pre>
+</form></div>
+<table><thead><tr><th>示例指令</th><th>预期结果</th></tr></thead><tbody>
+<tr><td><code>gl</code></td><td>按单选框配置输出相应的语音链接。</td></tr>
+<tr><td><code>gl --wav-url -w audio.wav</code></td><td>选 <code>audio.attrs.wavUrl</code> 并生成 wget 命令。</td></tr>
+<tr><td><code>gl --silk-url -c audio.silk</code></td><td>选原始 <code>audio.attrs.src</code> 并生成 curl 命令。实际编码由腾讯决定。</td></tr>
+<tr><td><code>gl --wav-url --silk-url</code></td><td>提示只能选择一种地址。立即结束，不触发追问。</td></tr>
+<tr><td>配置或选项要求 WAV，但字段缺失</td><td>提示“QQ 未提供 WAV 地址，可用 <code>gl --silk-url</code> 获取原始语音。”不要生成错误的下载命令。</td></tr>
+</tbody></table>
+<p>两个长选项都能独立使用，也可分别与 <code>-w</code>、<code>-c</code> 组合。不靠后缀选择编码，不新增 <code>--raw</code>。OneBot、Discord 和独立的图片、视频保持原行为。</p>
+</section>
+<section id="adapter">
+<h2><b>03</b>适配器 PR · 把附件转换为 Koishi 元素</h2>
+<p><strong>建议标题</strong>　fix(message): 完善 QQ 群聊与单聊的视频及语音附件解析</p>
+<ol>
+<li><strong>refactor(message): 统一普通消息和引用消息的附件解码逻辑</strong><br>在 <code>src/message/decode.ts</code> 抽取共用函数。保持正文先文本后附件、引用原有顺序，保留图片、群文件名、语音和旧视频。未知类型沿用原行为，避免扩大到整个消息树。</li>
+<li><strong>fix(message): 兼容 video/mp4 等视频附件 MIME 类型</strong><br>同时识别 <code>type === 'video'</code> 与 <code>type?.startsWith('video/')</code>，构造 <code>h.video(url)</code>。覆盖空正文、带文本和引用消息。只有引用 ID 时不虚构 URL。</li>
+<li><strong>feat(message): 保留语音附件的 WAV 地址和 ASR 参考文本</strong><br>补全 <code>src/types.ts</code> 顶层 <code>Attachment</code> 可选字段，与已有 <code>UserMessageElement</code> 对齐。引用附件中可能缺少 id、宽高，勿改成必填。每次提交都附相应测试。</li>
+</ol>
+<h3>两个仓库共用的元素约定</h3>
+<pre>h.audio(attachment.url, {
+  wavUrl: attachment.voice_wav_url,
+  asr: attachment.asr_refer_text,
+  filename: attachment.filename,
+  size: attachment.size,
+})</pre>
+<p><code>src</code> 始终保留原始 URL。缺省属性按可选字段处理，不能出现字符串 <code>"undefined"</code>。ASR 只用作元数据，不拼进指令正文或主动回显。适配器无需引入下载器、SILK 解码、FFmpeg 或文件服务。</p>
+<p class="tip"><strong>容易漏测的地方</strong>　适配器会把引用元素拼成字符串。Koishi 会把 <code>wavUrl</code> 序列化成 <code>wav-url</code>，再经 <code>h.select(..., 'audio')</code> 还原为 <code>attrs.wavUrl</code>。对比往返前后的两条地址，包含多个查询参数和转义字符。</p>
+<details open><summary>虚构的引用测试数据</summary>
+<pre>{
+  "message_type": 103,
+  "content": "gl -w clip.mp4",
+  "message_scene": { "ext": ["ref_msg_idx=REFIDX_demo"] },
+  "msg_elements": [{
+    "message_type": 0,
+    "attachments": [{
+      "content_type": "video/mp4", "filename": "clip.mp4",
+      "url": "https://example.invalid/clip.mp4?a=1&amp;b=2"
+    }]
+  }]
+}</pre>
+<p>合入 <a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack/blob/90019b0053e1364ec74f63ff907b3067bf1cfb18/test/qq.test.cjs#L1-L43">现有测试的 message() 夹具</a>，补足事件和发送者字段。另造语音夹具，将类型改为 <code>voice</code>，分别带上和省略 <code>voice_wav_url</code>，再测顶层 <code>attachments</code>。单元测试不依赖真实 QQ 请求。</p></details>
+</section>
+<section id="gl">
+<h2><b>04</b>gl 插件 PR · 一处选择，三个入口共用</h2>
+<p><strong>建议标题</strong>　feat(qq): 支持选择 QQ 语音链接并提供离线 SILK 转 WAV 工具</p>
+<h3>提交 1　feat(qq): 支持按配置或命令选择语音地址</h3>
+<p>在 <a href="https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/blob/eeee15c5187fba0b7e5ac8bfbda98aad04f51fe5/src/config.ts#L3-L17">src/config.ts</a> 声明 <code>qqVoiceUrlType: 'wav' | 'silk'</code>，用 HTML 描述两种来源和临时覆盖用法。建议的 Schema 片段如下。</p>
+<pre>qqVoiceUrlType: Schema.union([
+  Schema.const('wav').description('🎵 WAV（腾讯提供的转换地址）'),
+  Schema.const('silk').description('📦 原始语音（通常为 SILK）'),
+]).role('radio').default('wav')</pre>
+<p>在 <a href="https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/blob/eeee15c5187fba0b7e5ac8bfbda98aad04f51fe5/src/index.ts#L56-L130">src/index.ts</a> 注册选项 <code>wavUrl</code> 与 <code>silkUrl</code>，对应 <code>--wav-url</code> 和 <code>--silk-url</code>。检查互斥后再读取输入。保留别名、引用开关和 QQ Markdown 发送失败时的文字回退。</p>
+<table><thead><tr><th>入口</th><th>读取顺序和边界</th></tr></thead><tbody>
+<tr><td>引用媒体</td><td>优先读 <code>session.quote.elements</code>，缺失时兼容 <code>session.quote.content</code>。不要误拿当前消息的附件冒充引用中的语音。</td></tr>
+<tr><td>指令附带</td><td>解析媒体参数，优先保留结构化元素。验证 <code>src</code> 与 <code>wavUrl</code> 在转义往返后保持原值。</td></tr>
+<tr><td>30 秒追问</td><td>可用 <code>session.prompt(callback, { timeout: 30000 })</code> 拿下一条会话的元素。超时返回提示，不解析空值。</td></tr>
+</tbody></table>
+<p>建议把选择逻辑放到 <code>src/media.ts</code>，对“没有媒体”和“语音存在但缺 WAV”返回不同结果。旧适配器只有 <code>src</code> 时，原始选项仍可用。普通模式沿用同类多链接，生成命令取首个可用目标。混合媒体单独测试，保留既有图片、表情、视频、语音的默认优先级，明确选择语音时优先取语音。</p>
+<p class="alert">现有日志会打印引用全文或链接。建议改成只记录类型与地址是否存在。文件名和 URL 按命令参数安全处理，避免把换行、引号或命令替换直接拼进可执行命令。QQ 群消息与单聊发送路径分别回归。</p>
+<h3>提交 2　feat(scripts): 增加独立的 SILK 转 WAV 脚本</h3>
+<p>交付 <code>scripts/silk-to-wav.mjs</code> 和离线测试。仅脚本依赖解码库，具体要求见下一节。</p>
+<h3>提交 3　docs: 补充下载选项、格式说明和离线解码用法</h3>
+<p>更新 <code>readme.md</code>、<code>src/usage.ts</code> 和 <code>scripts/README.md</code>，保留徽章、折叠区和反馈渠道。说明 WAV 可缺失、原始语音可能为 SILK、链接会过期，以及脚本从仓库运行。核实现有 QQ Markdown 开关名称。</p>
+</section>
+<section id="offline">
+<h2><b>05</b>离线脚本 · 从本地文件生成 WAV</h2>
+<pre>node scripts/silk-to-wav.mjs audio.silk
+node scripts/silk-to-wav.mjs audio.slk output.wav
+node scripts/silk-to-wav.mjs misnamed.mp3 output.wav</pre>
+<ol>
+<li>只读取本地文件。使用 <a href="https://github.com/idranme/silk-wasm">silk-wasm</a> 的 <code>isSilk</code> 检测内容，兼容 QQ 样本开头的 <code>0x02</code>。拒绝空输入和非 SILK 文件。</li>
+<li>调用 <code>decode(input, 24000)</code>，取返回的 <code>data</code>。保留有效字节区间，不直接取可能更大的底层 ArrayBuffer。</li>
+<li>为单声道 PCM16 小端数据补 RIFF/WAVE 头。头长 44 B，采样率 24,000 Hz，字节率 48,000 B/s，每帧 2 B。RIFF 长度为 <code>36 + pcm.length</code>，data 长度为 <code>pcm.length</code>。</li>
+<li>默认在输入文件同目录输出同名 <code>.wav</code>。显式目标也禁止覆盖，采用独占写入。解码失败时非零退出，不留下伪 WAV。报告路径、字节数、采样率和 <code>pcm.length / 48000</code> 秒。</li>
+</ol>
+<p>已在隔离环境验证 <code>silk-wasm 3.7.1</code> 和 Koishi 的 <code>ctx.silk.decode</code> 能解出同一份样本。独立脚本用前者即可。使用 Yarn 在 gl 工作区声明开发依赖，避免依赖其他插件恰好安装了它。保留现有打包范围，不从 <code>src/</code> 引入脚本。</p>
+<pre>yarn workspace koishi-plugin-get-image-link-debug add -D silk-wasm@3.7.1</pre>
+<small>无需 FFmpeg。开发阶段可用 ffprobe 交叉检查生成文件是否为 pcm_s16le、24 kHz、单声道。私有样本只做手工验证，自动化用例在内存生成测试音频。</small>
+</section>
+<section id="delivery">
+<h2><b>06</b>分支、草稿 PR 与本机联调</h2>
+<p>以下是后续实施步骤，基线日期为 2026-12-23。实施前重新检查本地改动、远程主分支和重复 PR。</p>
+<pre>G:\GGames\Minecraft\shuyeyun\qq-bot\koishi-dev\koishi-dev-8\external\</pre>
+<table><thead><tr><th>工作目录及基线</th><th>分支</th><th>GitHub 路径</th></tr></thead><tbody>
+<tr><td>adapter-qq-crack<br><a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack/blob/90019b0053e1364ec74f63ff907b3067bf1cfb18/package.json#L1-L8">1.0.38 · 90019b0</a></td><td><code>fix/qq-media-attachments</code></td><td>推送到 <code>fork</code> 即 VincentZyu233 的 Fork，向 <a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack">上游</a> <code>main</code> 提草稿。</td></tr>
+<tr><td>get-image-link-debug<br><a href="https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/blob/eeee15c5187fba0b7e5ac8bfbda98aad04f51fe5/package.json#L1-L8">0.2.1-beta.3 · eeee15c</a></td><td><code>feat/qq-voice-urls</code></td><td>推到 <code>github</code>，向 <a href="https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug">VincentZyuApps 同仓库</a> <code>master</code> 提草稿。<code>origin</code> 指向 Gitee。</td></tr>
+</tbody></table>
+<ul>
+<li>适配器本地 <code>d2f5a85</code> 比已抓取的 <code>origin/main</code> 落后 17 个提交，领先 0。先快进再建分支。1.0.37 中的 <code>src/utils.ts</code> 已拆分。不要在旁边的 <code>adapter-qq-crack-vincentzyu-fork</code> 目录操作。</li>
+<li>每个仓库至少三个独立的有效提交。首次推送有内容的分支后创建 Draft PR，后续提交继续推到同一分支。适配器 PR 正文或评论附第 08 节的官方链接与固定行号。</li>
+<li>使用中文描述、英文类型和范围。下方展示原先约定的提交尾注，接手模型应核对模型署名是否符合实际。只暂存各自仓库的相关文件。不要合并、发 npm、改发布版本或改写远程历史。</li>
+</ul>
+<pre>AI-Model-Label: GPT-6.3-Astra Extra High
+
+Co-authored-by: OpenAI Codex &lt;codex@openai.com&gt;</pre>
+<h3>测试与加载</h3>
+<p>适配器目录使用上游 Node 测试。gl 需增加参数选择与脚本测试。下方的两个构建命令从 <code>koishi-dev-8</code> 工作区根目录执行。</p>
+<pre># external/adapter-qq-crack
+node --test test/qq.test.cjs
+
+# koishi-dev-8
+yarn build adapter-qq-crack
+yarn build get-image-link-debug</pre>
+<p>工作区使用 Yarn 4。依赖变动时从根目录同步，并检查工作区锁文件差异。本机 <code>yarn dev</code> 通过 esbuild-register 加载两边的 <code>src/index.ts</code>，HMR 监听 <code>external</code> 并忽略 <code>lib</code> 和 <code>dist</code>。首次迁移后若模块未刷新，可重启现有开发实例一次，避免重复连接 QQ。</p>
+<p class="tip">联调后保留两个分支，记录分支名、最终提交、两个草稿 URL、已通过的测试、还需用户完成的真机项。交接给后续 reviewer，等待确认后再转 Ready。</p>
+</section>
+<section id="tests">
+<h2><b>07</b>验收清单</h2>
+<small>以下是待实现版本的验收项。勾选只在当前页面有效，不会写入磁盘或提交测试结果。</small>
+<div id="checks">
+<label><input type="checkbox"><span>群 @、全量群聊、单聊均覆盖 <code>video</code> 和 <code>video/mp4</code>，直接发送与引用都能提取视频。</span></label>
+<label><input type="checkbox"><span>用真实官 Bot 引用视频执行 <code>gl -w danking.qq.mp4</code>。确认附件是否存在、是否生成视频命令，另测仅有引用 ID 的情况。</span></label>
+<label><input type="checkbox"><span>普通语音和引用语音均保留原始 src、可选 wavUrl、asr、文件名及大小。ASR 文字不进入指令正文。</span></label>
+<label><input type="checkbox"><span>默认 WAV、配置改为原始、两个参数分别反向覆盖，以及两个选项同时出现，结果符合第 02 节。缺 WAV 时有明确提示。</span></label>
+<label><input type="checkbox"><span>引用、直接附带和追问三个入口都测过。覆盖独立链接、wget、curl、超时、特殊字符和 URL 查询参数完整性。</span></label>
+<label><input type="checkbox"><span>OneBot、Discord 原有图片、语音、视频用法，QQ 图片、群文件和 mface 行为无回归。</span></label>
+<label><input type="checkbox"><span>脚本支持 .silk、.slk 和误命名样本，拒绝非 SILK、损坏输入及已存在的目标。没有生成临时公网地址。</span></label>
+<label><input type="checkbox"><span>两侧测试与构建通过。分别核对 PR 的来源、目标分支、提交尾注及官方证据，确认没有样本、凭据、真实下载链接或构建产物。</span></label>
+</div>
+<p class="row"><output id="progress" aria-live="polite">0 / 8 项已核对</output><button type="button" id="clear">清空勾选</button></p>
+</section>
+<section id="sources">
+<h2><b>08</b>文档与源码依据</h2>
+<p>腾讯在线页面用于核对现行定义。右列为文档镜像 1.55.1 的固定提交，定位到 <code>content_type</code>、<code>voice_wav_url</code> 和 <code>asr_refer_text</code>。可直接复制到适配器 PR 说明中。</p>
+<table><thead><tr><th>消息入口</th><th>腾讯官方事件</th><th>qqwiki · 3837963</th></tr></thead><tbody>
+<tr><td>群 @ 机器人</td><td><a href="https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_at_message_create.html">GROUP_AT_MESSAGE_CREATE</a></td><td><a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack-qqwiki/blob/383796387dee681cf9e3dd7f32e288423cc54958/%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8E%A5%E5%8F%A3/%E6%B6%88%E6%81%AF%E6%94%B6%E5%8F%91/%E7%BE%A4%E8%81%8A%E6%B6%88%E6%81%AF/%E4%BA%8B%E4%BB%B6/%E7%BE%A4%40%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%B6%88%E6%81%AF.md?plain=1#L58-L60">群 @ 文档 L58–60</a></td></tr>
+<tr><td>群全量</td><td><a href="https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_message_create.html">GROUP_MESSAGE_CREATE</a></td><td><a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack-qqwiki/blob/383796387dee681cf9e3dd7f32e288423cc54958/%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8E%A5%E5%8F%A3/%E6%B6%88%E6%81%AF%E6%94%B6%E5%8F%91/%E7%BE%A4%E8%81%8A%E6%B6%88%E6%81%AF/%E4%BA%8B%E4%BB%B6/%E7%BE%A4%E6%B6%88%E6%81%AF%EF%BC%88%E5%85%A8%E9%87%8F%E6%A8%A1%E5%BC%8F%EF%BC%89.md?plain=1#L61-L63">全量文档 L61–63</a></td></tr>
+<tr><td>单聊</td><td><a href="https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/c2c_message_create.html">C2C_MESSAGE_CREATE</a></td><td><a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack-qqwiki/blob/383796387dee681cf9e3dd7f32e288423cc54958/%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8E%A5%E5%8F%A3/%E6%B6%88%E6%81%AF%E6%94%B6%E5%8F%91/%E5%8D%95%E8%81%8A%E6%B6%88%E6%81%AF/%E4%BA%8B%E4%BB%B6/%E5%8D%95%E8%81%8A%E6%B6%88%E6%81%AF%E4%BA%8B%E4%BB%B6.md?plain=1#L55-L57">单聊文档 L55–57</a></td></tr>
+</tbody></table>
+<ul>
+<li>适配器解码　<a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack/blob/90019b0053e1364ec74f63ff907b3067bf1cfb18/src/message/decode.ts#L313-L330">正文 L313–330</a> · <a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack/blob/90019b0053e1364ec74f63ff907b3067bf1cfb18/src/message/decode.ts#L179-L204">引用 L179–204</a> · <a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack/blob/90019b0053e1364ec74f63ff907b3067bf1cfb18/src/message/decode.ts#L206-L262">引用序列化与 ID 映射</a></li>
+<li>适配器类型　<a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack/blob/90019b0053e1364ec74f63ff907b3067bf1cfb18/src/types.ts#L302-L311">Attachment</a> · <a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack/blob/90019b0053e1364ec74f63ff907b3067bf1cfb18/src/types.ts#L1624-L1642">UserMessageElement</a> · <a href="https://github.com/koishi-shangxue-plugins/koishi-plugin-adapter-qq-crack/blob/90019b0053e1364ec74f63ff907b3067bf1cfb18/test/qq.test.cjs#L1-L43">测试夹具</a></li>
+<li>gl　<a href="https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/blob/eeee15c5187fba0b7e5ac8bfbda98aad04f51fe5/src/index.ts#L35-L54">媒体选择</a> · <a href="https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/blob/eeee15c5187fba0b7e5ac8bfbda98aad04f51fe5/src/index.ts#L56-L130">三种输入</a> · <a href="https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/blob/eeee15c5187fba0b7e5ac8bfbda98aad04f51fe5/src/index.ts#L11-L33">QQ Markdown 与回退</a> · <a href="https://github.com/VincentZyuApps/koishi-plugin-get-image-link-debug/blob/eeee15c5187fba0b7e5ac8bfbda98aad04f51fe5/src/config.ts#L3-L17">配置定义</a></li>
+</ul>
+</section></article></main>
+<footer><a href="#top">返回顶部 ↑</a></footer>
+<script>
+const form = document.querySelector('#simulate')
+function showExample() {
+  const f = new FormData(form)
+  const wav = f.has('wav'), silk = f.has('silk'), mode = f.get('mode')
+  const selected = wav ? 'wav' : silk ? 'silk' : f.get('pref')
+  const file = 'audio.' + selected
+  const cmd = ['gl', wav && '--wav-url', silk && '--silk-url', mode==='wget' && '-w '+file, mode==='curl' && '-c '+file].filter(Boolean).join(' ')
+  const url = 'https://example.invalid/voice.' + selected
+  const reply = wav && silk ? '请只选择 --wav-url 或 --silk-url。'
+    : selected==='wav' && !f.has('hasWav') ? 'QQ 未提供 WAV 地址，可用 gl --silk-url 获取原始语音。'
+    : mode==='url' ? url : (mode==='wget' ? 'wget -O ' : 'curl -o ') + '"' + file + '" "' + url + '"'
+  document.querySelector('#example').textContent = cmd + '\n→ ' + reply
+}
+form.addEventListener('change', showExample)
+form.addEventListener('reset',()=>setTimeout(showExample,0))
+showExample()
+const boxes=[...document.querySelectorAll('#checks input')]
+function count(){document.querySelector('#progress').textContent = boxes.filter(x=>x.checked).length+' / '+boxes.length+' 项已核对'}
+document.querySelector('#checks').addEventListener('change',count)
+document.querySelector('#clear').onclick=()=>{boxes.forEach(x=>x.checked=false);count()}
+count()
+const links=[...document.querySelectorAll('nav a')]
+const sections=[...document.querySelectorAll('section')]
+function locate(){let i=0;sections.forEach((s,n)=>{if(s.getBoundingClientRect().top<120)i=n});if(window.innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=sections.length-1;links.forEach((a,n)=>a.classList.toggle('active',n===i))}
+addEventListener('scroll',locate,{passive:true});locate()
+</script>
+</body>
+</html>
