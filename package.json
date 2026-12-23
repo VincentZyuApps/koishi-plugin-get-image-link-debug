@@ -5,6 +5,7 @@
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "scripts": {
+    "test": "node --test test/command.test.cjs test/silk.test.cjs",
     "prepack": "node -e \"if (require('node:fs').readFileSync('package.json', 'utf8').charCodeAt(0) === 0xFEFF) throw new Error('Koishi requires package.json to be UTF-8 without BOM')\""
   },
   "files": [
@@ -18,5 +19,8 @@
   ],
   "peerDependencies": {
     "koishi": "^4.18.7"
+  },
+  "devDependencies": {
+    "silk-wasm": "3.7.1"
   }
 }

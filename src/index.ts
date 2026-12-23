@@ -1,5 +1,6 @@
-﻿import { Context, h } from 'koishi'
+import { Context, h, Session } from 'koishi'
 import { Config } from './config'
+import { extractMedia, selectMedia, VoiceUrlType } from './media'
 
 export const name = 'get-image-link-debug'
 export { Config }
@@ -8,49 +9,24 @@ export { usage } from './usage'
 export function apply(ctx: Context, config: Config) {
   const logger = ctx.logger
 
-  const send = async (session: any, content: string | string[]) => {
+  const send = async (session: Session, content: string | string[]) => {
     const text = Array.isArray(content) ? content.join('\n') : content
     const isCommand = /^(wget|curl) /.test(text)
     const useQqMarkdown = config.enableQqMarkdownBashCodeBlock && session.platform === 'qq' && isCommand
-    const prefix = config.enableQuote && !useQqMarkdown ? h.quote(session.messageId).toString() : ''
     if (useQqMarkdown) {
       const markdown = '```bash\n' + text + '\n```'
-      const payload: Record<string, any> = {
-        content: ' ',
-        msg_type: 2,
-        markdown: { content: markdown },
-        msg_id: session.messageId,
-        msg_seq: (session['qq-seq'] = (session['qq-seq'] || 0) + 1),
-      }
       try {
-        await session.bot.internal.sendMessage(session.channelId, payload)
+        // 传入原会话，让适配器选择群聊或私聊接口，并与追问共用回复序号。
+        // 用子节点传正文。bot.sendMessage 会抛出发送错误，便于回退到普通文本。
+        const element = h('markdown', h.text(markdown))
+        await session.bot.sendMessage(session.channelId, element, session.event.referrer, { session })
         return
-      } catch (e) {
-        logger.warn('QQ markdown 发送失败，降级为普通文本：', e?.response?.body ?? e)
+      } catch {
+        logger.warn('QQ Markdown 发送失败，改用普通文本。')
       }
     }
-    await session.send(prefix + text)
-  }
-
-  const extractUrl = (content: string) => {
-    const urls = h.select(content, 'img').map(item => item.attrs.src)
-    if (urls?.length > 0) {
-      return urls
-    }
-    const mfaceUrls = h.select(content, 'mface').map(item => item.attrs.url)
-    if (mfaceUrls?.length > 0) {
-      return mfaceUrls
-    }
-    const videoUrls = h.select(content, 'video').map(item => item.attrs.src)
-    if (videoUrls?.length > 0) {
-      return videoUrls
-    }
-    const audioUrls = h.select(content, 'audio').map(item => item.attrs.src)
-    if (audioUrls?.length > 0) {
-      return audioUrls
-    }
-    const recordUrls = h.select(content, 'record').map(item => item.attrs.src)
-    return recordUrls?.length > 0 ? recordUrls : null
+    const message = h.text(text)
+    await session.send(config.enableQuote && !useQqMarkdown ? [h.quote(session.messageId), message] : message)
   }
 
   if (config.enableRegisterCommand) {
@@ -58,74 +34,49 @@ export function apply(ctx: Context, config: Config) {
       .alias(config.commandAlias)
       .option('wget', '-w, --wget <filename:string> 输出 wget 下载命令')
       .option('curl', '-c, --curl <filename:string> 输出 curl 下载命令')
-      .action(async ({ session, options }, 图片) => {
-        const wgetFile = (options as any).wget as string | undefined
-        const curlFile = (options as any).curl as string | undefined
-        const quoteMessage = session.quote?.content
-        let urlSelect
+      .option('wavUrl', '--wav-url 只取 QQ 语音的 WAV 地址')
+      .option('silkUrl', '--silk-url 只取 QQ 语音的原始地址')
+      .action(async ({ session, options }, media) => {
+        const { wget, curl, wavUrl, silkUrl } = options
+        const explicit = Boolean(wavUrl || silkUrl)
+        const isQq = session.platform === 'qq'
+        let voiceType: VoiceUrlType | undefined
+        if (isQq) {
+          if (wavUrl && silkUrl) {
+            await send(session, '⚠️ --wav-url 与 --silk-url 只能选择一种地址。')
+            return
+          }
+          voiceType = wavUrl ? 'wav' : silkUrl ? 'silk' : config.qqVoiceUrlType
+        } else if (explicit) {
+          logger.debug('当前平台 %s 不支持 QQ 语音地址选择，已忽略 --wav-url / --silk-url 参数。', session.platform)
+        }
 
-        if (quoteMessage) {
-          urlSelect = extractUrl(quoteMessage)
-          logger.info('触发回复的目标消息内容： ', quoteMessage)
-          if (!urlSelect) {
-            await send(session, '📛 请回复带有图片、视频或语音的消息。')
-            return
-          } else {
-            if (wgetFile) {
-              const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = wgetCommandStr
-              await send(session, output)
-            } else if (curlFile) {
-              const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = curlCommandStr
-              await send(session, output)
-            } else {
-              await send(session, urlSelect)
-            }
-            return
-          }
-        } else if (图片) {
-          urlSelect = extractUrl(图片)
-          logger.info('用户直接输入的图片内容为： ', urlSelect)
-          if (!urlSelect) {
-            await send(session, '📛 请回复带有图片、视频或语音的消息。')
-            return
-          } else {
-            if (wgetFile) {
-              const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = wgetCommandStr
-              await send(session, output)
-            } else if (curlFile) {
-              const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = curlCommandStr
-              await send(session, output)
-            } else {
-              await send(session, urlSelect)
-            }
-            return
-          }
-        } else {
+        let content = session.quote?.content || media
+        const prompted = !content
+        if (prompted) {
           await send(session, '🖼️ 请发送图片、视频或语音：')
-          const image = await session.prompt(30000)
-          urlSelect = extractUrl(image)
-          logger.info('用户输入： ', image)
-          if (!urlSelect) {
-            await send(session, '❌ 输入的内容无效。')
-            return
-          } else {
-            if (wgetFile) {
-              const wgetCommandStr = `wget -O "${wgetFile}" "${urlSelect[0]}"`
-              const output = wgetCommandStr
-              await send(session, output)
-            } else if (curlFile) {
-              const curlCommandStr = `curl -o "${curlFile}" "${urlSelect[0]}"`
-              const output = curlCommandStr
-              await send(session, output)
-            } else {
-              await send(session, urlSelect)
-            }
+          content = await session.prompt(30000)
+          if (!content) {
+            await send(session, '❌ 输入超时或内容无效。')
             return
           }
+        }
+        const voiceOnly = isQq && explicit
+        const { urls, missingWav } = selectMedia(extractMedia(content), {
+          voiceType, voiceOnly, download: Boolean(wget || curl),
+        })
+        const wavHint = '🗣️ QQ 未提供 WAV 地址，可用 --silk-url 获取原始语音。'
+        if (!urls.length) {
+          if (missingWav) await send(session, wavHint)
+          else if (voiceOnly) await send(session, '🗣️ 消息中没有可提取的语音。')
+          else await send(session, prompted ? '❌ 输入的内容无效。' : '📛 请回复带有图片、视频或语音的消息。')
+        } else if (wget) {
+          await send(session, `wget -O "${wget}" "${urls[0]}"`)
+        } else if (curl) {
+          await send(session, `curl -o "${curl}" "${urls[0]}"`)
+        } else {
+          if (missingWav && !voiceOnly) urls.push(wavHint)
+          await send(session, urls)
         }
       })
   }
